@@ -1,0 +1,45 @@
+=== INSTRUKCJA INSTALACJI React Router ===
+
+W folderze projektu (motohelper/) wykonaj:
+
+  npm install react-router-dom
+
+Następnie skopiuj zawartość tego folderu (src_v3/) do src/ w projekcie.
+
+Struktura nowych plików:
+  src/
+    config/
+      pages.js       ← PAGE_META wydzielone z App.jsx (naprawia błąd Babel)
+      router.jsx     ← Definicja wszystkich tras z lazy loading
+    App.jsx          ← Przepisany: używa BrowserRouter + Routes
+    components/
+      layout/
+        Navbar.jsx   ← Używa useNavigate zamiast setView prop
+        BottomNav.jsx ← Używa useNavigate zamiast setView prop
+    pages/
+      Dashboard.jsx  ← Używa useNavigate
+      LandingPage.jsx ← Używa useNavigate
+      LoginPage.jsx  ← Używa useNavigate
+      RegisterPage.jsx ← Używa useNavigate
+      PlanSwitcher.jsx ← Używa useNavigate
+
+=== CO SIĘ ZMIENIŁO ===
+
+1. PAGE_META jest teraz w src/config/pages.js
+   - Naprawia błąd "parsePropertyDefinition is not defined" w Babel
+
+2. React Router v6 zainstalowany
+   - Każda strona ma własny URL (/dashboard, /garage, /obd itd.)
+   - Przycisk Wstecz w przeglądarce działa
+   - F5 (odświeżenie) nie wraca na landing
+   - Deep linking działa (możesz wysłać link do konkretnej strony)
+   - Lazy loading — strony ładują się tylko gdy są potrzebne
+
+3. GuardedRoute — ochrona tras
+   - Niezalogowany użytkownik przekierowany na /login
+   - Nieprawidłowa rola przekierowana na /dashboard
+   - Po zalogowaniu wraca na stronę którą chciał odwiedzić
+
+4. Strona 404 — profesjonalna obsługa nieistniejących URL-i
+
+5. PageLoader — spinner podczas ładowania lazy-loaded stron

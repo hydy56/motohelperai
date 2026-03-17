@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- Primary -->
+    <title>MotoHelperAI — Twój asystent kierowcy</title>
+    <meta name="description" content="MotoHelperAI — sprawdź historię VIN, zarządzaj garażem, porównaj ceny napraw i wyceniaj pojazdy dzięki AI." />
+    <meta name="keywords" content="VIN check, garaż, serwis, wycena auta, MotoHelperAI, diagnostyka OBD" />
+    <meta name="author" content="MotoHelperAI" />
+
+    <!-- PWA / Mobile -->
+    <meta name="theme-color" content="#1A6FD4" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MotoHelperAI" />
+    <meta name="msapplication-TileColor" content="#1A6FD4" />
+    <meta name="msapplication-tap-highlight" content="no" />
+
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-192.png" />
+
+    <!-- Apple Splash Screens (iPhone) -->
+    <link rel="apple-touch-startup-image" href="/icons/splash-1125x2436.png"
+      media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" />
+    <link rel="apple-touch-startup-image" href="/icons/splash-1242x2208.png"
+      media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3)" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MotoHelperAI — Twój inteligentny asystent kierowcy" />
+    <meta property="og:description" content="Historia VIN, wirtualny garaż, wycena AI, porównanie cen napraw i więcej." />
+    <meta property="og:image" content="/icons/og-image.png" />
+    <meta property="og:url" content="https://motohelperai.pl" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MotoHelperAI" />
+    <meta name="twitter:description" content="Inteligentny asystent kierowcy z AI." />
+    <meta name="twitter:image" content="/icons/og-image.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+    <style>
+      /* Prevent flash of unstyled content */
+      body { background: #F5F8FE; margin: 0; }
+      #root { min-height: 100vh; }
+      /* Safe area for notch phones */
+      :root {
+        --safe-top:    env(safe-area-inset-top, 0px);
+        --safe-bottom: env(safe-area-inset-bottom, 0px);
+        --safe-left:   env(safe-area-inset-left, 0px);
+        --safe-right:  env(safe-area-inset-right, 0px);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

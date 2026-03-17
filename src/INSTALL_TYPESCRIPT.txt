@@ -1,0 +1,67 @@
+=== MIGRACJA NA TYPESCRIPT — Instrukcja ===
+
+1. ZAINSTALUJ TYPESCRIPT I TYPY:
+
+   npm install -D typescript @types/react @types/react-dom @types/node
+   npm install -D @typescript-eslint/eslint-plugin @typescript-eslint/parser
+
+2. SKOPIUJ PLIKI z folderu src_ts/ do src/ w projekcie:
+   (nadpisz wszystko)
+
+3. NOWE PLIKI KONFIGURACYJNE w katalogu głównym projektu:
+   - tsconfig.json        (zastąp stary jeśli istniał)
+   - tsconfig.node.json   (nowy)
+   - vite.config.ts       (zastąp vite.config.js)
+
+4. URUCHOM:
+   npm run dev
+
+=== CO SIĘ ZMIENIŁO ===
+
+Nowe pliki TypeScript:
+  src/types/index.ts          ← Centralne typy całej aplikacji
+  src/i18n/index.ts           ← Typowany słownik tłumaczeń
+  src/data/mock.ts            ← Typowane dane testowe
+  src/contexts/index.tsx      ← Typowane konteksty (Auth, Lang, Toast)
+  src/hooks/index.ts          ← Typowane hooki
+  src/components/ui/index.tsx ← Typowane komponenty UI
+  src/config/pages.ts         ← Typowana konfiguracja stron
+  src/config/router.tsx       ← Typowana definicja tras
+  src/App.tsx                 ← Główny plik aplikacji
+  src/main.tsx                ← Entry point
+  src/components/layout/
+    Navbar.tsx                ← Typowany navbar
+    BottomNav.tsx             ← Typowany bottom nav
+    InstallBanner.tsx         ← Przeniesiony
+  src/pages/*.tsx             ← Wszystkie 20 stron (zmienione rozszerzenie)
+
+Typy kluczowe (src/types/index.ts):
+  User, UserRole, UserPlan, Lang
+  Vehicle, FleetTruck, VehicleAlert, VehicleStatus, FuelType
+  Alert, AlertType
+  WorkshopOrder, OrderStatus
+  ServiceRecord, Booking, BookingStatus
+  VinReport, Plan
+  OBDCode, OBDLiveParam, OBDSeverity
+  InsurancePolicy, InsuranceOffer, InsuranceStatus, InsuranceType
+  ParkingSpot, ParkingStatus
+  Notification, NotifCategory
+  Mechanic, ChatMessage, MsgSender
+  FuelEntry, CostCategory
+  PageKey, PageMeta
+  AuthContextValue, LangContextValue, ToastFn, ToastType
+  FormResult<T>
+
+=== UWAGI ===
+
+- Strony w src/pages/*.tsx mają zmienione tylko rozszerzenie.
+  TypeScript zaakceptuje je bez pełnej typizacji propsów dzięki
+  ustawieniu "strict: true" — błędy będą widoczne stopniowo podczas edycji.
+
+- Żeby w pełni skorzystać z TypeScript, dodaj typy do propsów
+  poszczególnych stron tak jak zrobiono to w Navbar.tsx.
+
+- Flagi kompilatora w tsconfig.json:
+  "strict": true           → pełna ścisłość typowania
+  "noUnusedLocals": true   → błąd dla nieużywanych zmiennych
+  "noUnusedParameters": true → błąd dla nieużywanych parametrów
