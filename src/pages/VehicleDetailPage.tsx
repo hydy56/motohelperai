@@ -5,6 +5,7 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useLang, useToast } from '../contexts/index.tsx';
+import { useLocalStorage } from '../hooks/index.ts';
 import { VEHICLES, SERVICE_HISTORY, OBD_CODES } from '../data/mock.ts';
 import type { Vehicle } from '../types/index.ts';
 
@@ -97,7 +98,7 @@ function NotFoundVehicle({ navigate }: { navigate: ReturnType<typeof useNavigate
 }
 
 // ── OVERVIEW TAB ──────────────────────────────────────────────────────────────
-function OverviewTab({ vehicle, toast }: { vehicle: Vehicle; toast: (msg: string, t?: string) => void }) {
+function OverviewTab({ vehicle, toast, navigate }: { vehicle: Vehicle; toast: (msg: string, t?: string) => void; navigate: (to: string) => void }) {
   const { t } = useLang();
 
   const specs = [
@@ -183,9 +184,9 @@ function OverviewTab({ vehicle, toast }: { vehicle: Vehicle; toast: (msg: string
         <div className="card-hd"><span className="card-ttl">⚡ Szybkie akcje</span></div>
         <div className="card-bd" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
           {[
-            { icon: '🔍', label: 'Sprawdź VIN',     action: () => toast('Otwieranie raportu VIN...', 'info') },
-            { icon: '📅', label: 'Zarezerwuj serwis', action: () => toast('Szukam wolnych terminów...', 'info') },
-            { icon: '📋', label: 'Historia serwisów', action: () => toast('Ładowanie historii...', 'info') },
+            { icon: '🔍', label: 'Sprawdź VIN',     action: () => navigate(vehicle.vin ? `/vin/${vehicle.vin}` : '/vin') },
+            { icon: '📅', label: 'Zarezerwuj serwis', action: () => navigate('/history') },
+            { icon: '📋', label: 'Historia serwisów', action: () => navigate('/history') },
             { icon: '🔌', label: 'Diagnostyka OBD',  action: () => toast('Łączę z OBD...', 'info') },
             { icon: '🛡️', label: 'Ubezpieczenie',   action: () => toast('Sprawdzam polisy...', 'info') },
             { icon: '💰', label: 'Wycena AI',        action: () => toast('Analizuję rynek...', 'info') },
@@ -425,7 +426,15 @@ export default function VehicleDetailPage() {
   const { t }     = useLang();
   const [tab, setTab] = useState<Tab>('overview');
 
-  const vehicle = VEHICLES.find(v => String(v.id) === id);
+  const [vehicles, setVehicles] = useLocalStorage<Vehicle[]>("mh_vehicles", VEHICLES);
+  const vehicle = vehicles.find(v => String(v.id) === id);
+
+  const removeVehicle = () => {
+    if (!vehicle) return;
+    setVehicles(prev => prev.filter(v => v.id !== vehicle.id));
+    navigate('/garage');
+    toast(t("vehicle_removed"), "success");
+  };
 
   if (!vehicle) return (
     <div className="inner"><NotFoundVehicle navigate={navigate} /></div>
@@ -472,9 +481,14 @@ export default function VehicleDetailPage() {
           </div>
         </div>
 
-        <button className="btn btn-g btn-sm" onClick={() => navigate('/garage')}>
-          ← Garaż
-        </button>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button className="btn btn-g btn-sm" onClick={() => navigate('/garage')}>
+            ← Garaż
+          </button>
+          <button className="btn btn-s btn-sm" onClick={removeVehicle}>
+            Usuń pojazd
+          </button>
+        </div>
       </div>
 
       {/* ── STATYSTYKI TOP ──────────────────────────────────────────────────── */}
@@ -493,7 +507,7 @@ export default function VehicleDetailPage() {
       </div>
 
       {/* ── CONTENT ─────────────────────────────────────────────────────────── */}
-      {tab === 'overview'  && <OverviewTab  vehicle={vehicle} toast={toast} />}
+      {tab === 'overview'  && <OverviewTab  vehicle={vehicle} toast={toast} navigate={navigate} />}
       {tab === 'history'   && <HistoryTab   toast={toast} />}
       {tab === 'obd'       && <OBDTab       vehicle={vehicle} toast={toast} />}
       {tab === 'documents' && <DocumentsTab toast={toast} />}

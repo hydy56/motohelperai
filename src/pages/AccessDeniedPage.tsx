@@ -19,8 +19,8 @@ const ROLE_ICON: Record<string, string> = {
 
 const ROLE_HOME: Record<string, string> = {
   customer: '/dashboard',
-  mechanic: '/workshop',
-  fleet:    '/fleet',
+  mechanic: '/dashboard',
+  fleet:    '/dashboard',
 };
 
 const UPGRADE_HINT: Record<string, { text: string; plan: string }> = {

@@ -41,11 +41,9 @@ export default function LoginPage() {
     setLoading(true);
     await new Promise(r => setTimeout(r, 600));
     setLoading(false);
-    login({ name:"Kamil Nowak", email:"demo@motohelper.pl", plan:demo.plan, role:demo.role });
+    login({ name: "Kamil Nowak", email: "demo@motohelper.pl", plan: demo.plan, role: demo.role });
     toast(`Zalogowano jako ${demo.label}`, "success");
-    if (demo.role === "fleet")    navigate("/fleet");
-    else if (demo.role === "mechanic") navigate("/workshop");
-    else navigate("/dashboard");
+    navigate("/dashboard");
   };
 
   return (

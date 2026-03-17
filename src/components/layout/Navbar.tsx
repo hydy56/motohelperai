@@ -7,34 +7,11 @@ import { LangSwitcher } from "../ui/index.tsx";
 
 const ROLE_NAV = {
   customer: [
-    ["🏠", "Dashboard",     "/dashboard"],
-    ["🚗", "Garaż",         "/garage"],
-    ["🔍", "VIN",           "/vin"],
-    ["🔌", "OBD",           "/obd"],
-    ["📅", "Serwis",        "/booking"],
-    ["📋", "Historia",      "/history"],
-    ["⛽", "Paliwo",        "/fuel"],
-    ["🛡️", "Ubezpieczenia", "/insurance"],
-    ["🅿️", "Parking",       "/parking"],
-    ["💰", "Sprzedaj",      "/sell"],
-    ["💬", "Czat",          "/chat"],
-    ["📊", "Analityka",     "/analytics"],
-  ],
-  mechanic: [
     ["🏠", "Dashboard", "/dashboard"],
-    ["🔧", "Zlecenia",  "/workshop"],
-    ["🧾", "Faktury",   "/invoices"],
+    ["🚗", "Garaż",     "/garage"],
+    ["🔍", "VIN",       "/vin"],
     ["📋", "Historia",  "/history"],
-    ["📊", "Raporty",   "/analytics"],
-    ["💬", "Czat",      "/chat"],
-  ],
-  fleet: [
-    ["🏠", "Dashboard",  "/dashboard"],
-    ["🚛", "Flota",      "/fleet"],
-    ["👤", "Kierowcy",   "/drivers"],
-    ["📅", "Serwis",     "/booking"],
-    ["📊", "Raporty",    "/analytics"],
-    ["💬", "Czat",       "/chat"],
+    ["👤", "Profil",    "/profile"],
   ],
 };
 
@@ -42,9 +19,7 @@ const PRIMARY = 5;
 
 const getRoleBadge = (role, plan) => ({
   customer: { label: plan || "Free", bg: "var(--blue-lt)", fg: "var(--blue)" },
-  mechanic: { label: "Mechanik",     bg: "#EEF2FF",        fg: "#0F4FA0" },
-  fleet:    { label: "Flota",        bg: "#E0E8F8",        fg: "#0A2D6B" },
-}[role] || { label: plan || "Free",  bg: "var(--blue-lt)", fg: "var(--blue)" });
+}[role] || { label: plan || "Free", bg: "var(--blue-lt)", fg: "var(--blue)" });
 
 
 import type { PageMeta } from '../../types/index';

@@ -2,9 +2,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLang, useToast } from '../contexts/index.tsx';
-import { useForm } from '../hooks/index.ts';
+import { useForm, useLocalStorage } from '../hooks/index.ts';
 import { Rv, Field, VinResult } from '../components/ui/index.tsx';
 import { VEHICLES, fetchVinReport } from '../data/mock.ts';
+import type { Vehicle, VinReport } from '../types/index.ts';
 
 const BADGE_CLS = { warning: 'b-yellow', danger: 'b-red', info: 'b-blue' };
 
@@ -13,15 +14,67 @@ export default function GaragePage() {
   const { t }    = useLang();
   const navigate = useNavigate();
 
+  const [vehicles, setVehicles] = useLocalStorage<Vehicle[]>("mh_vehicles", VEHICLES);
+
   const [vinModal, setVinModal]     = useState(false);
   const [addModal, setAddModal]     = useState(false);
   const [vinLoading, setVinLoading] = useState(false);
   const [vinResult,  setVinResult]  = useState(null);
 
-  const vinValidate = v => ({
-    vin: !v.vin ? t("vin_err1") : v.vin.length !== 17 ? t("vin_err2") : "",
+  const vinValidate = (v: { vin: string }) => ({
+    vin: !v.vin ? t("vin_err1") : v.vin.trim().length !== 17 ? t("vin_err2") : "",
   });
   const vinForm = useForm({ vin: "" }, vinValidate);
+
+  const addForm = useForm({ make: "", model: "", year: "", plate: "", vin: "" }, () => ({}));
+
+  const addVehicle = (data: { make: string; model: string; year: string; plate: string; vin?: string }) => {
+    setVehicles(prev => [
+      ...prev,
+      {
+        id: Date.now(),
+        make: data.make,
+        model: data.model,
+        year: Number(data.year) || 0,
+        plate: data.plate,
+        km: "0",
+        vin: data.vin || "",
+        status: "ok",
+        fuel: "Benzyna",
+        alerts: [],
+      },
+    ]);
+    setAddModal(false);
+    toast.success(t("av_added"));
+  };
+
+  const addExistingVehicle = (vinData: VinReport) => {
+    setVehicles(prev => {
+      const already = prev.some(v => v.vin === vinData.vin);
+      if (already) {
+        toast.error(t("garage_add_duplicate"));
+        return prev;
+      }
+      return [
+        ...prev,
+        {
+          id: Date.now(),
+          make: vinData.make,
+          model: vinData.model,
+          year: vinData.year,
+          plate: "",
+          km: vinData.km || "0",
+          vin: vinData.vin,
+          status: "ok",
+          fuel: "Benzyna",
+          alerts: [],
+        },
+      ];
+    });
+    setVinResult(null);
+    setVinModal(false);
+    toast.success(t("av_added"));
+  };
 
   const handleVin = vinForm.submit(async values => {
     setVinLoading(true);
@@ -53,7 +106,7 @@ export default function GaragePage() {
 
       {/* VEHICLE CARDS */}
       <div className="garage-grid">
-        {VEHICLES.map((v, i) => (
+        {vehicles.map((v, i) => (
           <Rv key={v.id} delay={Math.min(i + 1, 4)}>
             <div
               className="vc"
@@ -137,7 +190,7 @@ export default function GaragePage() {
             <div className="modal-ft">
               <button className="btn btn-g" onClick={() => setVinModal(false)}>{t("vin_close")}</button>
               {vinResult && (
-                <button className="btn btn-p" onClick={() => { toast(t("vin_added"), "success"); setVinModal(false); }}>
+                <button className="btn btn-p" onClick={() => addExistingVehicle(vinResult)}>
                   {t("vin_add")}
                 </button>
               )}
@@ -155,23 +208,21 @@ export default function GaragePage() {
               <button className="modal-x" onClick={() => setAddModal(false)}>×</button>
             </div>
             <div className="modal-bd">
-              <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              <form onSubmit={addForm.submit(values => addVehicle(values))} noValidate style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                 <div className="fr">
-                  <div className="fg"><label className="fl">{t("av_make")}</label><input className="fi" placeholder={t("av_make_ph")} /></div>
-                  <div className="fg"><label className="fl">{t("av_model")}</label><input className="fi" placeholder={t("av_model_ph")} /></div>
+                  <Field label={t("av_make")} name="make" form={addForm} placeholder={t("av_make_ph")} />
+                  <Field label={t("av_model")} name="model" form={addForm} placeholder={t("av_model_ph")} />
                 </div>
                 <div className="fr">
-                  <div className="fg"><label className="fl">{t("av_year")}</label><input className="fi" placeholder={t("av_year_ph")} /></div>
-                  <div className="fg"><label className="fl">{t("av_plate")}</label><input className="fi" placeholder={t("av_plate_ph")} /></div>
+                  <Field label={t("av_year")} name="year" form={addForm} placeholder={t("av_year_ph")} />
+                  <Field label={t("av_plate")} name="plate" form={addForm} placeholder={t("av_plate_ph")} />
                 </div>
-                <div className="fg"><label className="fl">{t("av_vin")}</label><input className="fi" placeholder={t("av_vin_ph")} /></div>
-              </div>
-            </div>
-            <div className="modal-ft">
-              <button className="btn btn-g" onClick={() => setAddModal(false)}>{t("av_cancel")}</button>
-              <button className="btn btn-p" onClick={() => { toast(t("av_added"), "success"); setAddModal(false); }}>
-                {t("av_add")}
-              </button>
+                <Field label={t("av_vin")} name="vin" form={addForm} placeholder={t("av_vin_ph")} />
+                <div className="modal-ft">
+                  <button className="btn btn-g" type="button" onClick={() => setAddModal(false)}>{t("av_cancel")}</button>
+                  <button className="btn btn-p" type="submit">{t("av_add")}</button>
+                </div>
+              </form>
             </div>
           </div>
         </div>

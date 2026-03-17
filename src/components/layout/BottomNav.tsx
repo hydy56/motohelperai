@@ -4,25 +4,11 @@ import { useAuth } from "../../contexts/index.tsx";
 
 const NAV = {
   customer: [
-    { href: "/dashboard",     icon: "🏠", label: "Start" },
-    { href: "/garage",        icon: "🚗", label: "Garaż",    badge: true },
-    { href: "/obd",           icon: "🔌", label: "OBD" },
-    { href: "/chat",          icon: "💬", label: "Czat" },
-    { href: "/profile",       icon: "👤", label: "Profil" },
-  ],
-  mechanic: [
-    { href: "/dashboard",     icon: "🏠", label: "Start" },
-    { href: "/workshop",      icon: "🔧", label: "Zlecenia" },
-    { href: "/invoices",      icon: "🧾", label: "Faktury" },
-    { href: "/analytics",     icon: "📊", label: "Raporty" },
-    { href: "/profile",       icon: "👤", label: "Profil" },
-  ],
-  fleet: [
-    { href: "/dashboard",     icon: "🏠", label: "Start" },
-    { href: "/fleet",         icon: "🚛", label: "Flota" },
-    { href: "/drivers",       icon: "👤", label: "Kierowcy" },
-    { href: "/analytics",     icon: "📊", label: "Raporty" },
-    { href: "/profile",       icon: "👤", label: "Profil" },
+    { href: "/dashboard", icon: "🏠", label: "Start" },
+    { href: "/garage",    icon: "🚗", label: "Garaż", badge: true },
+    { href: "/vin",       icon: "🔍", label: "VIN" },
+    { href: "/history",   icon: "📋", label: "Historia" },
+    { href: "/profile",   icon: "👤", label: "Profil" },
   ],
 };
 

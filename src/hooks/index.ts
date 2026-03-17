@@ -1,5 +1,7 @@
 // src/hooks/index.ts
 import { useState, useEffect, useRef, useCallback, RefObject, FormEvent } from 'react';
+import { useLocalStorage } from './useLocalStorage';
+export { useLocalStorage };
 
 // ─── SCROLL REVEAL ────────────────────────────────────────────────────────────
 export function useScrollReveal(threshold = 0.1): [RefObject<HTMLDivElement | null>, boolean] {

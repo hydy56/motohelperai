@@ -17,7 +17,7 @@ import BottomNav     from "./components/layout/BottomNav.tsx";
 import InstallBanner from "./components/layout/InstallBanner.tsx";
 
 import { ROUTES }                    from "./config/router.tsx";
-import { PAGE_META, ROOT_VIEWS, ROLE_HOME } from "./config/pages.js";
+import { PAGE_META, ROOT_VIEWS, ROLE_HOME } from "./config/pages.ts";
 
 import "./styles/global.css";
 

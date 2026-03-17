@@ -36,9 +36,7 @@ export default function PlanSwitcher({ onClose }) {
     switchPlan(plan.id);
     toast("Przelaczono na pakiet " + plan.name + "!", "success");
     onClose();
-    if (plan.role === "mechanic") navigate("/workshop");
-    else if (plan.role === "fleet") navigate("/fleet");
-    else navigate("/dashboard");
+    navigate("/dashboard");
   };
 
   return (
