@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useLang, useToast } from '../contexts/index.tsx';
 import { useForm, useLocalStorage } from '../hooks/index.ts';
 import { Rv, Field, VinResult } from '../components/ui/index.tsx';
-import { VEHICLES, fetchVinReport } from '../data/mock.ts';
+import { getMockVehicles, fetchVinReport } from '../data/mock.ts';
 import type { Vehicle, VinReport } from '../types/index.ts';
 
 const BADGE_CLS = { warning: 'b-yellow', danger: 'b-red', info: 'b-blue' };
@@ -14,7 +14,7 @@ export default function GaragePage() {
   const { t }    = useLang();
   const navigate = useNavigate();
 
-  const [vehicles, setVehicles] = useLocalStorage<Vehicle[]>("mh_vehicles", VEHICLES);
+  const [vehicles, setVehicles] = useLocalStorage<Vehicle[]>("mh_vehicles", getMockVehicles());
 
   const [vinModal, setVinModal]     = useState(false);
   const [addModal, setAddModal]     = useState(false);
@@ -151,11 +151,51 @@ export default function GaragePage() {
                 {v.alerts.length > 0 ? (
                   <div className="v-al">
                     {v.alerts.map((a, j) => (
-                      <div key={j} className="va-r">
-                        <span style={{ fontSize: ".78rem", color: "var(--mid)" }}>{a.msg}</span>
-                        <span className={`badge ${BADGE_CLS[a.type] || "b-blue"}`} style={{ fontSize: ".62rem" }}>
-                          {a.type}
-                        </span>
+                      <div
+                        key={j}
+                        className="va-r"
+                        style={{
+                          display: "flex",
+                          alignItems: "flex-start",
+                          gap: 14,
+                          background: "#f9fafb",
+                          borderRadius: 10,
+                          boxShadow: "0 1px 6px 0 rgba(0,0,0,0.04)",
+                          border: `1.5px solid ${a.type === 'danger' ? 'var(--err-bg)' : a.type === 'warning' ? 'var(--warn-bg)' : a.type === 'info' ? 'var(--blue-lt)' : 'var(--ok-bg)'}`,
+                          marginBottom: 10,
+                          padding: "10px 14px",
+                          minHeight: 44,
+                        }}
+                      >
+                        <div
+                          style={{
+                            background: a.type === 'danger' ? 'var(--err-bg)' : a.type === 'warning' ? 'var(--warn-bg)' : a.type === 'info' ? 'var(--blue-lt)' : 'var(--ok-bg)',
+                            color: a.type === 'danger' ? '#fff' : '#222',
+                            fontSize: '1.2rem',
+                            borderRadius: '50%',
+                            width: 32,
+                            height: 32,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            boxShadow: '0 1px 4px 0 rgba(0,0,0,0.07)',
+                            flexShrink: 0,
+                            marginRight: 4
+                          }}
+                        >
+                          {a.icon || '⚠️'}
+                        </div>
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <div style={{ fontWeight: 700, fontSize: ".93rem", color: "#222", marginBottom: 2, display: "flex", alignItems: "center", gap: 8 }}>
+                            {a.title || t('gar_alert')}
+                            {a.type === "danger" && <span style={{ background: "#ef4444", color: "#fff", borderRadius: 6, fontSize: ".7rem", padding: "2px 7px", marginLeft: 6 }}>Critical</span>}
+                            {a.type === "warning" && <span style={{ background: "#facc15", color: "#222", borderRadius: 6, fontSize: ".7rem", padding: "2px 7px", marginLeft: 6 }}>Warning</span>}
+                            {a.type === "info" && <span style={{ background: "#38bdf8", color: "#fff", borderRadius: 6, fontSize: ".7rem", padding: "2px 7px", marginLeft: 6 }}>Info</span>}
+                            {a.type === "success" && <span style={{ background: "#22c55e", color: "#fff", borderRadius: 6, fontSize: ".7rem", padding: "2px 7px", marginLeft: 6 }}>Success</span>}
+                          </div>
+                          <div style={{ fontSize: ".89rem", color: "#444", marginBottom: 2, wordBreak: "break-word" }}>{a.msg}</div>
+                          {a.time && <div style={{ fontSize: ".75rem", color: "#888" }}>{a.time}</div>}
+                        </div>
                       </div>
                     ))}
                   </div>

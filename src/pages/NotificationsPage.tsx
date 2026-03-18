@@ -2,13 +2,13 @@
 import { useMemo } from "react";
 import { useLocalStorage } from "../hooks/index.ts";
 import { useLang, useToast } from "../contexts/index.tsx";
-import { ALERTS } from "../data/mock.ts";
+import { getMockAlerts } from "../data/mock.ts";
 
 export default function NotificationsPage() {
   const { t } = useLang();
   const toast = useToast();
 
-  const [notifications, setNotifications] = useLocalStorage("mh_notifications", ALERTS);
+  const [notifications, setNotifications] = useLocalStorage("mh_notifications", getMockAlerts());
   const unreadCount = useMemo(() => notifications.filter(n => !n.read).length, [notifications]);
 
   const markAllRead = () => {

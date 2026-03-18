@@ -49,7 +49,7 @@ function GuardedRoute({ element: Element, auth, roles }) {
   const location = useLocation();
 
   if (auth && !user) {
-    // Zapamiętaj dokąd chciał wejść, żeby wrócić po logowaniu
+    // Remember where user wanted to go, redirect after login
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
@@ -61,14 +61,14 @@ function GuardedRoute({ element: Element, auth, roles }) {
 }
 
 // ─── LAYOUT WRAPPER ─────────────────────────────────────────────────────────
-// Renderuje Navbar/BottomNav na podstawie aktualnej ścieżki
+// Renders Navbar/BottomNav based on current route
 function AppLayout() {
   const { user, logout } = useAuth();
   const { lang }         = useLang();
   const location         = useLocation();
   const navigate         = useNavigate();
 
-  // Wyciąg segment ścieżki i zamień na klucz metadanych
+  // Extract route segment and map to metadata key
   // /garage/1 → "vehicle", /vin/WBA... → "vin-detail", /garage → "garage"
   const rawPath  = location.pathname;
   const segments = rawPath.split('/').filter(Boolean);

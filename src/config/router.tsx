@@ -5,10 +5,10 @@
 import { lazy } from "react";
 
 // Public pages (small, often needed)
-import LandingPage from "../pages/LandingPage.tsx";
-import LoginPage from "../pages/LoginPage.tsx";
-import RegisterPage from "../pages/RegisterPage.tsx";
-import AccessDeniedPage from "../pages/AccessDeniedPage.tsx";
+const LandingPage = lazy(() => import("../pages/LandingPage.tsx"));
+const LoginPage = lazy(() => import("../pages/LoginPage.tsx"));
+const RegisterPage = lazy(() => import("../pages/RegisterPage.tsx"));
+const AccessDeniedPage = lazy(() => import("../pages/AccessDeniedPage.tsx"));
 
 // App pages — lazy loaded when needed
 const Dashboard = lazy(() => import("../pages/Dashboard.tsx"));

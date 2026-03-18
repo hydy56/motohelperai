@@ -48,9 +48,9 @@
     <meta name="twitter:image" content="/icons/og-image.png" />
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <!-- Preload main stylesheet for faster paint -->
+    <link rel="preload" as="style" href="/src/styles/global.css" />
+    <link href="/src/styles/global.css" rel="stylesheet" />
 
     <style>
       /* Prevent flash of unstyled content */
@@ -67,6 +67,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/main.tsx" defer></script>
   </body>
 </html>

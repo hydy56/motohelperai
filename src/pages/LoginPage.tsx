@@ -61,37 +61,6 @@ export default function LoginPage() {
             <LangSwitcher />
           </div>
 
-          {/* DEMO QUICK LOGIN */}
-          <div style={{ marginBottom:16 }}>
-            <div style={{ fontSize:".72rem", fontWeight:700, color:"var(--muted)", textTransform:"uppercase", letterSpacing:".08em", marginBottom:8 }}>
-              🎮 {t("demo_title")}
-            </div>
-            <div style={{ display:"flex", flexDirection:"column", gap:6 }}>
-              {DEMO.map(d => (
-                <button
-                  key={d.plan}
-                  onClick={() => loginAs(d)}
-                  disabled={loading}
-                  style={{
-                    background:"var(--bg)", border:"1.5px solid var(--border)",
-                    borderRadius:"var(--r)", padding:"9px 14px",
-                    display:"flex", alignItems:"center", gap:10,
-                    fontFamily:"var(--fb)", fontSize:".82rem", fontWeight:600,
-                    cursor:"pointer", transition:"all var(--tr)", textAlign:"left",
-                  }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor="var(--blue)"; e.currentTarget.style.background="var(--blue-lt)"; }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor="var(--border)"; e.currentTarget.style.background="var(--bg)"; }}
-                >
-                  <span style={{ fontSize:"1.1rem" }}>{d.icon}</span>
-                  <span>{d.label}</span>
-                  <span style={{ marginLeft:"auto", color:"var(--blue)", fontSize:".72rem" }}>{t("demo_enter")}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="divider" style={{ margin:"14px 0" }}>{t("log_or")} email</div>
-
           <form className="auth-form" onSubmit={handleSubmit} noValidate>
             <Field label={t("log_email")} name="email" type="email" form={form} placeholder={t("log_email_ph")} icon="✉️" />
             <div className="fg">

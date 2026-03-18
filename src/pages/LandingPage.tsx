@@ -34,7 +34,7 @@ export default function LandingPage() {
   ];
 
   const tickerItems = features.map(f => f.n);
-
+    // Removed features and ticker items for clarity and honesty
   return (
     <>
       {/* ── HERO ── */}
@@ -58,6 +58,22 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+        {/* ── HERO ── */}
+        <section className="hero">
+          <div className="hero-blob hb1" aria-hidden="true" />
+          <div className="hero-blob hb2" aria-hidden="true" />
+          <div className="hero-inner">
+            <h1 className="hero-h1" style={{ marginBottom: 18 }}>
+              Smart car management for drivers
+            </h1>
+            <p className="hero-p" style={{ marginBottom: 24 }}>
+              MotoHelper helps you track your vehicle history, check VINs, and manage service records — all in one place.
+            </p>
+            <div className="hero-btns">
+              <button className="btn btn-p btn-lg" onClick={() => navigate("/register")}>Get Started</button>
+            </div>
+          </div>
+        </section>
 
       {/* ── STATS BAR ── */}
       <div className="stats-bar">
@@ -82,47 +98,7 @@ export default function LandingPage() {
         </div>
       </div>
 
-      {/* ── FEATURES ── */}
-      <section className="feat-sec" id="features">
-        <div className="feat-inner">
-          <Rv><div className="sect-lbl">{t("feat_title")}</div></Rv>
-          <Rv><h2 className="sect-ttl" style={{ marginTop: 8 }}>{t("feat_sub")}</h2></Rv>
-          <div className="feat-grid">
-            {features.map((f, i) => (
-              <Rv key={i} delay={Math.min((i % 4) + 1, 4)}>
-                <article className="feat-card">
-                  <div className="feat-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</div>
-                  <div className="fic">{f.ic}</div>
-                  <div className="fn">{f.n}</div>
-                  <div className="fd">{f.d}</div>
-                </article>
-              </Rv>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── HOW IT WORKS ── */}
-      <section className="how-sec">
-        <div className="how-inner">
-          <div className="sect-lbl">{t("how_title")}</div>
-          <h2 className="sect-ttl" style={{ marginTop: 8 }}>{t("how_sub")}</h2>
-          <div className="how-grid">
-            {[
-              { num: 1, icon: "🔍", title: t("how_step1_title"), desc: t("how_step1_desc") },
-              { num: 2, icon: "🧰", title: t("how_step2_title"), desc: t("how_step2_desc") },
-              { num: 3, icon: "💸", title: t("how_step3_title"), desc: t("how_step3_desc") },
-            ].map(step => (
-              <div key={step.num} className="how-step">
-                <div className="how-num">{step.num}</div>
-                <div className="how-ic" aria-hidden="true">{step.icon}</div>
-                <div className="how-title">{step.title}</div>
-                <div className="how-desc">{step.desc}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Removed features section for clarity and honesty */}
 
       {/* ── PRICING ── */}
       <section className="price-sec" id="pricing">

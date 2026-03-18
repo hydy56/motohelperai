@@ -1,5 +1,5 @@
 // src/components/ui/index.tsx
-import { useState, useCallback, ReactNode } from 'react';
+import { useState, useCallback, ReactNode, memo } from 'react';
 import { useScrollReveal } from '../../hooks/index';
 import { ToastContext, useLang } from '../../contexts/index';
 import type { ToastType, VinReport, FormResult } from '../../types/index';
@@ -11,7 +11,7 @@ interface RvProps {
   className?: string;
 }
 
-export function Rv({ children, delay, className = '' }: RvProps) {
+const RvComp = ({ children, delay, className = '' }: RvProps) => {
   const [ref, vis] = useScrollReveal();
   return (
     <div
@@ -21,7 +21,8 @@ export function Rv({ children, delay, className = '' }: RvProps) {
       {children}
     </div>
   );
-}
+};
+export const Rv = memo(RvComp);
 
 // ─── TOGGLE ───────────────────────────────────────────────────────────────────
 interface ToggleProps {
@@ -30,18 +31,20 @@ interface ToggleProps {
   label?:   string;
 }
 
-export function Toggle({ checked, onChange, label }: ToggleProps) {
+const ToggleComp = ({ checked, onChange, label }: ToggleProps) => {
+  const handleChange = useCallback((e) => onChange(e.target.checked), [onChange]);
   return (
     <label className="toggle" aria-label={label}>
       <input
         type="checkbox"
         checked={checked}
-        onChange={e => onChange(e.target.checked)}
+        onChange={handleChange}
       />
       <span className="ttrack" />
     </label>
   );
-}
+};
+export const Toggle = memo(ToggleComp);
 
 // ─── FORM FIELD ───────────────────────────────────────────────────────────────
 interface FieldProps {
@@ -56,10 +59,11 @@ interface FieldProps {
   rows?:       number;
 }
 
-export function Field({ label, name, type = 'text', form, placeholder, hint, icon, rows }: FieldProps) {
+const FieldComp = ({ label, name, type = 'text', form, placeholder, hint, icon, rows }: FieldProps) => {
   const err = form.touched[name] && form.errors[name];
   const Tag = rows ? 'textarea' : 'input';
-
+  const handleChange = useCallback((e) => form.set(name, e.target.value), [form, name]);
+  const handleBlur = useCallback(() => form.blur(name), [form, name]);
   return (
     <div className="fg">
       {label && <label className="fl" htmlFor={name}>{label}</label>}
@@ -72,8 +76,8 @@ export function Field({ label, name, type = 'text', form, placeholder, hint, ico
           className={`fi${err ? ' err' : ''}`}
           style={icon ? { paddingLeft: 40 } : {}}
           value={form.values[name] as string}
-          onChange={e => form.set(name, e.target.value)}
-          onBlur={() => form.blur(name)}
+          onChange={handleChange}
+          onBlur={handleBlur}
           placeholder={placeholder}
           rows={rows}
           aria-invalid={!!err}
@@ -84,7 +88,8 @@ export function Field({ label, name, type = 'text', form, placeholder, hint, ico
       {hint && !err && <span id={`${name}-hint`} className="fh">{hint}</span>}
     </div>
   );
-}
+};
+export const Field = memo(FieldComp);
 
 // ─── TOAST PROVIDER ──────────────────────────────────────────────────────────
 interface Toast {
@@ -100,7 +105,7 @@ const ICONS: Record<ToastType, string> = {
   info:    'ℹ️',
 };
 
-export function ToastProvider({ children }: { children: ReactNode }) {
+const ToastProviderComp = ({ children }: { children: ReactNode }) => {
   const { t } = useLang();
   const [toasts, setToasts] = useState<Toast[]>([]);
 
@@ -126,14 +131,15 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       </div>
     </ToastContext.Provider>
   );
-}
+};
+export const ToastProvider = memo(ToastProviderComp);
 
 // ─── LANG SWITCHER ────────────────────────────────────────────────────────────
 import type { Lang } from '../../types/index';
 
-const LANGS: [Lang, string][] = [['pl', '🇵🇱'], ['en', '🇬🇧'], ['it', '🇮🇹']];
+const LANGS: [Lang, string][] = [['en', '🇬🇧'], ['it', '🇮🇹']];
 
-export function LangSwitcher() {
+const LangSwitcherComp = () => {
   const { lang, setLang, t } = useLang();
   return (
     <div className="lang-sw" role="group" aria-label={t("lang_switcher")}
@@ -151,7 +157,8 @@ export function LangSwitcher() {
       ))}
     </div>
   );
-}
+};
+export const LangSwitcher = memo(LangSwitcherComp);
 
 // ─── VIN RESULT TABLE ─────────────────────────────────────────────────────────
 interface VinResultProps {

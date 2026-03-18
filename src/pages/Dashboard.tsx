@@ -4,7 +4,7 @@ import { useLocalStorage } from "../hooks/index.ts";
 import { useNavigate } from "react-router-dom";
 import { useAuth, useLang, useToast } from "../contexts/index.tsx";
 import { Rv } from "../components/ui/index.tsx";
-import { ALERTS, VEHICLES } from "../data/mock.ts";
+import { getMockVehicles, getMockAlerts } from "../data/mock.ts";
 
 const ALERT_BG = {
   warning: "var(--warn-bg)",
@@ -21,16 +21,16 @@ export default function Dashboard() {
 
   const firstName = useMemo(() => (user?.name.split(" ")[0] ?? ""), [user]);
 
-  const [vehicles] = useLocalStorage("mh_vehicles", VEHICLES);
+  const [vehicles] = useLocalStorage("mh_vehicles", getMockVehicles());
 
-  type AlertState = (typeof ALERTS)[number] & { read: boolean };
-  const [alerts, setAlerts] = useLocalStorage<AlertState[]>("mh_alerts", ALERTS.map(a => ({ ...a, read: false })));
+  type AlertState = ReturnType<typeof getMockAlerts>[number] & { read: boolean };
+  const [alerts, setAlerts] = useLocalStorage<AlertState[]>("mh_alerts", getMockAlerts().map(a => ({ ...a, read: false })));
   const unread = useMemo(() => alerts.filter(a => !a.read).length, [alerts]);
 
   const stats = useMemo(() => [
     { label: t("stat_vehicles"), value: String(vehicles.length), icon: "\u{1F697}" },
     { label: t("stat_alerts"),   value: String(unread), icon: "\u26A0\uFE0F" },
-    { label: t("stat_savings"),  value: "1 240 zł", icon: "\u{1F4B0}" },
+    { label: t("stat_savings"),  value: "€1,240", icon: "\u{1F4B0}" },
   ], [t, vehicles.length, unread]);
 
   const quickActions = useMemo(() => [
@@ -69,24 +69,65 @@ export default function Dashboard() {
           <div className="card">
             <div className="card-hd">
               <span className="card-ttl">{t("alerts_title")}</span>
-              <button
-                className="btn btn-g btn-sm"
-                onClick={() => {
-                  setAlerts(alerts.map(a => ({ ...a, read: true })));
-                  toast(t("marked_toast"), "success");
-                }}
-              >
-                {t("mark_all")}
-              </button>
+              <div style={{ display: "flex", gap: 8 }}>
+                <button
+                  className="btn btn-g btn-sm"
+                  onClick={() => {
+                    setAlerts(alerts.map(a => ({ ...a, read: true })));
+                    toast(t("marked_toast"), "success");
+                  }}
+                >
+                  {t("mark_all")}
+                </button>
+              </div>
             </div>
             <div className="card-bd" style={{ padding: "6px 20px" }}>
               {alerts.map(alert => (
-                <div key={alert.id} className="a-item" style={{ opacity: alert.read ? 0.6 : 1 }}>
-                  <div className="a-ic" style={{ background: ALERT_BG[alert.type] }}>{alert.icon}</div>
-                  <div style={{ flex: 1 }}>
-                    <div className="a-ttl">{alert.title}</div>
-                    <div className="a-msg">{alert.msg}</div>
-                    <div className="a-time">{alert.time}</div>
+                <div
+                  key={alert.id}
+                  className="a-item"
+                  style={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    gap: 16,
+                    background: "#f9fafb",
+                    borderRadius: 12,
+                    boxShadow: alert.read ? "none" : "0 2px 8px 0 rgba(0,0,0,0.04)",
+                    border: `1.5px solid ${ALERT_BG[alert.type]}`,
+                    marginBottom: 14,
+                    padding: "14px 18px",
+                    opacity: alert.read ? 0.6 : 1,
+                    transition: "box-shadow .2s, opacity .2s"
+                  }}
+                >
+                  <div
+                    className="a-ic"
+                    style={{
+                      background: ALERT_BG[alert.type],
+                      color: alert.type === "danger" ? "#fff" : "#222",
+                      fontSize: "1.5rem",
+                      borderRadius: "50%",
+                      width: 40,
+                      height: 40,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      boxShadow: "0 1px 4px 0 rgba(0,0,0,0.07)",
+                      flexShrink: 0
+                    }}
+                  >
+                    {alert.icon}
+                  </div>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontWeight: 700, fontSize: ".98rem", color: "#222", marginBottom: 2, display: "flex", alignItems: "center", gap: 8 }}>
+                      {alert.title}
+                      {alert.type === "danger" && <span style={{ background: "#ef4444", color: "#fff", borderRadius: 6, fontSize: ".7rem", padding: "2px 7px", marginLeft: 6 }}>Critical</span>}
+                      {alert.type === "warning" && <span style={{ background: "#facc15", color: "#222", borderRadius: 6, fontSize: ".7rem", padding: "2px 7px", marginLeft: 6 }}>Warning</span>}
+                      {alert.type === "info" && <span style={{ background: "#38bdf8", color: "#fff", borderRadius: 6, fontSize: ".7rem", padding: "2px 7px", marginLeft: 6 }}>Info</span>}
+                      {alert.type === "success" && <span style={{ background: "#22c55e", color: "#fff", borderRadius: 6, fontSize: ".7rem", padding: "2px 7px", marginLeft: 6 }}>Success</span>}
+                    </div>
+                    <div style={{ fontSize: ".93rem", color: "#444", marginBottom: 4, wordBreak: "break-word" }}>{alert.msg}</div>
+                    <div style={{ fontSize: ".78rem", color: "#888" }}>{alert.time}</div>
                   </div>
                 </div>
               ))}

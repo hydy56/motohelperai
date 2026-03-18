@@ -5,37 +5,37 @@
    npm install -D typescript @types/react @types/react-dom @types/node
    npm install -D @typescript-eslint/eslint-plugin @typescript-eslint/parser
 
-2. SKOPIUJ PLIKI z folderu src_ts/ do src/ w projekcie:
-   (nadpisz wszystko)
+2. COPY FILES from src_ts/ to src/ in your project:
+   (overwrite everything)
 
-3. NOWE PLIKI KONFIGURACYJNE w katalogu głównym projektu:
-   - tsconfig.json        (zastąp stary jeśli istniał)
-   - tsconfig.node.json   (nowy)
-   - vite.config.ts       (zastąp vite.config.js)
+3. NEW CONFIG FILES in the project root:
+   - tsconfig.json        (replace old if exists)
+   - tsconfig.node.json   (new)
+   - vite.config.ts       (replace vite.config.js)
 
-4. URUCHOM:
+4. RUN:
    npm run dev
 
-=== CO SIĘ ZMIENIŁO ===
+=== WHAT CHANGED ===
 
-Nowe pliki TypeScript:
-  src/types/index.ts          ← Centralne typy całej aplikacji
-  src/i18n/index.ts           ← Typowany słownik tłumaczeń
-  src/data/mock.ts            ← Typowane dane testowe
-  src/contexts/index.tsx      ← Typowane konteksty (Auth, Lang, Toast)
-  src/hooks/index.ts          ← Typowane hooki
-  src/components/ui/index.tsx ← Typowane komponenty UI
-  src/config/pages.ts         ← Typowana konfiguracja stron
-  src/config/router.tsx       ← Typowana definicja tras
-  src/App.tsx                 ← Główny plik aplikacji
+New TypeScript files:
+  src/types/index.ts          ← Central types for the app
+  src/i18n/index.ts           ← Typed translation dictionary
+  src/data/mock.ts            ← Typed mock data
+  src/contexts/index.tsx      ← Typed contexts (Auth, Lang, Toast)
+  src/hooks/index.ts          ← Typed hooks
+  src/components/ui/index.tsx ← Typed UI components
+  src/config/pages.ts         ← Typed page config
+  src/config/router.tsx       ← Typed route definitions
+  src/App.tsx                 ← Main app file
   src/main.tsx                ← Entry point
   src/components/layout/
-    Navbar.tsx                ← Typowany navbar
-    BottomNav.tsx             ← Typowany bottom nav
-    InstallBanner.tsx         ← Przeniesiony
-  src/pages/*.tsx             ← Wszystkie 20 stron (zmienione rozszerzenie)
+    Navbar.tsx                ← Typed navbar
+    BottomNav.tsx             ← Typed bottom nav
+    InstallBanner.tsx         ← Moved
+  src/pages/*.tsx             ← All 20 pages (extension changed)
 
-Typy kluczowe (src/types/index.ts):
+Key types (src/types/index.ts):
   User, UserRole, UserPlan, Lang
   Vehicle, FleetTruck, VehicleAlert, VehicleStatus, FuelType
   Alert, AlertType
@@ -52,16 +52,16 @@ Typy kluczowe (src/types/index.ts):
   AuthContextValue, LangContextValue, ToastFn, ToastType
   FormResult<T>
 
-=== UWAGI ===
+=== NOTES ===
 
-- Strony w src/pages/*.tsx mają zmienione tylko rozszerzenie.
-  TypeScript zaakceptuje je bez pełnej typizacji propsów dzięki
-  ustawieniu "strict: true" — błędy będą widoczne stopniowo podczas edycji.
+- Pages in src/pages/*.tsx only changed extension.
+  TypeScript will accept them without full prop typing thanks to
+  "strict: true" — errors will show gradually as you edit.
 
-- Żeby w pełni skorzystać z TypeScript, dodaj typy do propsów
-  poszczególnych stron tak jak zrobiono to w Navbar.tsx.
+- To fully benefit from TypeScript, add prop types to each page
+  as shown in Navbar.tsx.
 
-- Flagi kompilatora w tsconfig.json:
-  "strict": true           → pełna ścisłość typowania
-  "noUnusedLocals": true   → błąd dla nieużywanych zmiennych
-  "noUnusedParameters": true → błąd dla nieużywanych parametrów
+- Compiler flags in tsconfig.json:
+  "strict": true           → full type strictness
+  "noUnusedLocals": true   → error for unused variables
+  "noUnusedParameters": true → error for unused parameters

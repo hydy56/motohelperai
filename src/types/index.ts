@@ -47,6 +47,7 @@ export interface Alert {
   title: string;
   msg:   string;
   time:  string;
+  read?: boolean;
 }
 
 // ��� SERVICE HISTORY �����������������������������������������������������������

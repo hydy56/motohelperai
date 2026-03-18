@@ -7,10 +7,25 @@ import T from '../i18n/index';
 export const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<User | null>(() => {
+    try {
+      const stored = localStorage.getItem('mh_user');
+      if (stored) return JSON.parse(stored);
+      return null;
+    } catch {
+      return null;
+    }
+  });
 
-  const login      = useCallback((u: User) => setUser(u), []);
-  const logout     = useCallback(() => setUser(null), []);
+  const login = useCallback((u: User) => {
+    setUser(u);
+    try { localStorage.setItem('mh_user', JSON.stringify(u)); } catch {}
+  }, []);
+
+  const logout = useCallback(() => {
+    setUser(null);
+    try { localStorage.removeItem('mh_user'); } catch {}
+  }, []);
 
   const switchPlan = useCallback((plan: UserPlan) => {
     setUser(prev => {
@@ -18,7 +33,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const roleMap: Record<UserPlan, User['role']> = {
         Free: 'customer', Premium: 'customer', Business: 'mechanic', Fleet: 'fleet',
       };
-      return { ...prev, plan, role: roleMap[plan] };
+      const updated = { ...prev, plan, role: roleMap[plan] };
+      try { localStorage.setItem('mh_user', JSON.stringify(updated)); } catch {}
+      return updated;
     });
   }, []);
 
@@ -42,21 +59,23 @@ export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => {
     try {
       const stored = localStorage.getItem('mh_lang');
-      const nav    = navigator.language.slice(0, 2);
-      return (stored || nav || 'en') as Lang;
+      if (stored === 'it') return 'it';
+      return 'en';
     } catch {
       return 'en';
     }
   });
 
   const setLang = useCallback((l: Lang) => {
-    setLangState(l);
-    try { localStorage.setItem('mh_lang', l); } catch { /* ignore */ }
+    if (l === 'it' || l === 'en') {
+      setLangState(l);
+      try { localStorage.setItem('mh_lang', l); } catch { /* ignore */ }
+    }
   }, []);
 
   const t = useCallback((key: string): string => {
-    const dict = T[lang] ?? T.en;
-    return dict[key] ?? T.en[key] ?? key;
+    const dict = T[lang] || T['en'];
+    return dict[key] ?? T['en'][key] ?? key;
   }, [lang]);
 
   return (

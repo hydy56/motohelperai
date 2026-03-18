@@ -4,42 +4,42 @@ W folderze projektu (motohelper/) wykonaj:
 
   npm install react-router-dom
 
-Następnie skopiuj zawartość tego folderu (src_v3/) do src/ w projekcie.
+Next, copy the contents of this folder (src_v3/) to src/ in your project.
 
-Struktura nowych plików:
+Structure of new files:
   src/
     config/
-      pages.js       ← PAGE_META wydzielone z App.jsx (naprawia błąd Babel)
-      router.jsx     ← Definicja wszystkich tras z lazy loading
-    App.jsx          ← Przepisany: używa BrowserRouter + Routes
+      pages.js       ← PAGE_META moved out of App.jsx (fixes Babel error)
+      router.jsx     ← All routes with lazy loading
+    App.jsx          ← Refactored: uses BrowserRouter + Routes
     components/
       layout/
-        Navbar.jsx   ← Używa useNavigate zamiast setView prop
-        BottomNav.jsx ← Używa useNavigate zamiast setView prop
+        Navbar.jsx   ← Uses useNavigate instead of setView prop
+        BottomNav.jsx ← Uses useNavigate instead of setView prop
     pages/
-      Dashboard.jsx  ← Używa useNavigate
-      LandingPage.jsx ← Używa useNavigate
-      LoginPage.jsx  ← Używa useNavigate
-      RegisterPage.jsx ← Używa useNavigate
-      PlanSwitcher.jsx ← Używa useNavigate
+      Dashboard.jsx  ← Uses useNavigate
+      LandingPage.jsx ← Uses useNavigate
+      LoginPage.jsx  ← Uses useNavigate
+      RegisterPage.jsx ← Uses useNavigate
+      PlanSwitcher.jsx ← Uses useNavigate
 
-=== CO SIĘ ZMIENIŁO ===
+=== WHAT CHANGED ===
 
-1. PAGE_META jest teraz w src/config/pages.js
-   - Naprawia błąd "parsePropertyDefinition is not defined" w Babel
+1. PAGE_META is now in src/config/pages.js
+   - Fixes "parsePropertyDefinition is not defined" error in Babel
 
-2. React Router v6 zainstalowany
-   - Każda strona ma własny URL (/dashboard, /garage, /obd itd.)
-   - Przycisk Wstecz w przeglądarce działa
-   - F5 (odświeżenie) nie wraca na landing
-   - Deep linking działa (możesz wysłać link do konkretnej strony)
-   - Lazy loading — strony ładują się tylko gdy są potrzebne
+2. React Router v6 installed
+   - Each page has its own URL (/dashboard, /garage, /obd etc.)
+   - Back button in browser works
+   - F5 (refresh) does not return to landing
+   - Deep linking works (you can send a link to a specific page)
+   - Lazy loading — pages load only when needed
 
-3. GuardedRoute — ochrona tras
-   - Niezalogowany użytkownik przekierowany na /login
-   - Nieprawidłowa rola przekierowana na /dashboard
-   - Po zalogowaniu wraca na stronę którą chciał odwiedzić
+3. GuardedRoute — route protection
+   - Unauthenticated user redirected to /login
+   - Invalid role redirected to /dashboard
+   - After login, user returns to the page they wanted to visit
 
-4. Strona 404 — profesjonalna obsługa nieistniejących URL-i
+4. 404 page — professional handling of invalid URLs
 
 5. PageLoader — spinner podczas ładowania lazy-loaded stron

@@ -4,14 +4,22 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth, useLang } from "../../contexts/index.tsx";
 import { useScrolled, useClickOutside } from "../../hooks/index.ts";
 import { LangSwitcher } from "../ui/index.tsx";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faXTwitter,
+  faInstagram,
+  faYoutube,
+  faTiktok,
+  faFacebookF
+} from '@fortawesome/free-brands-svg-icons';
 
 const ROLE_NAV = {
   customer: [
-    ["🏠", "nav_home", "/dashboard"],
-    ["🚗", "nav_garage", "/garage"],
-    ["🔍", "nav_vin", "/vin"],
-    ["📋", "hist_title", "/history"],
-    ["👤", "nav_profile", "/profile"],
+     ["🏠", "home", "/dashboard"],
+     ["🚗", "garage", "/garage"],
+     ["🔍", "vin", "/vin"],
+     ["📋", "history", "/history"],
+     ["👤", "profile", "/profile"],
   ],
 };
 
@@ -40,7 +48,8 @@ export default function Navbar({ path, meta, canGoBack, onBack, onLogout }: Navb
   const scrolled   = useScrolled();
   const [menu,     setMenu]     = useState(false);
   const [overflow, setOverflow] = useState(false);
-  const ref = useClickOutside(() => { setMenu(false); setOverflow(false); });
+  const [mobileMenu, setMobileMenu] = useState(false);
+  const ref = useClickOutside(() => { setMenu(false); setOverflow(false); setMobileMenu(false); });
 
   const role     = (user && user.role) || "customer";
   const initials = user
@@ -62,8 +71,16 @@ export default function Navbar({ path, meta, canGoBack, onBack, onLogout }: Navb
   const isDash = path === "dashboard" || path === "landing" || path === "";
 
   return (
-    <nav className={`nav${scrolled ? " scrolled" : ""}`}>
+    <nav className={`nav${scrolled ? " scrolled" : ""}`}> 
       <div className="nav-inner">
+        {/* Hamburger for mobile */}
+        <button className="nav-hamburger" aria-label="Open menu" onClick={() => setMobileMenu(true)} style={{ display: 'none' }}>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
 
         {/* ── LEFT ── */}
         <div style={{ display: "flex", alignItems: "center", flexShrink: 0, minWidth: 0 }}>
@@ -96,63 +113,85 @@ export default function Navbar({ path, meta, canGoBack, onBack, onLogout }: Navb
         </div>
 
         {/* ── CENTER ── */}
-        {!user ? (
-          <ul className="nav-links">
-            <li><a href="#features">{t("nav_features")}</a></li>
-            <li><a href="#pricing">{t("nav_pricing")}</a></li>
-          </ul>
-        ) : (
-          <ul className="nav-links">
-            {primary.map(([ic, lb, href]) => (
-              <li key={href}>
-                <a
-                  onClick={() => goTo(href)}
-                  className={currentPath === href ? "active" : ""}
-                  style={{ cursor: "pointer" }}
-                >
-                  <span>{ic}</span>{t(lb)}
-                </a>
-              </li>
-            ))}
-
-            {extra.length > 0 && (
-              <li style={{ position: "relative" }}>
-                <a
-                  onClick={() => setOverflow(o => !o)}
-                  className={extraActive ? "active" : ""}
-                  style={{ display: "flex", alignItems: "center", gap: 4, cursor: "pointer" }}
-                >
-                  {t("nav_more")}
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"
-                    style={{ transform: overflow ? "rotate(180deg)" : "none", transition: "transform var(--tr)", flexShrink: 0 }}>
-                    <polyline points="6 9 12 15 18 9" />
-                  </svg>
-                </a>
-                {overflow && (
-                  <div style={{ position: "absolute", top: "calc(100% + 8px)", left: "50%", transform: "translateX(-50%)", background: "white", borderRadius: "var(--rl)", boxShadow: "var(--sh-lg)", border: "1px solid var(--border)", padding: 8, minWidth: 220, zIndex: 400, animation: "mIn .15s ease" }}>
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 2 }}>
-                      {extra.map(([ic, lb, href]) => (
-                        <button key={href} onClick={() => goTo(href)} style={{
-                          display: "flex", alignItems: "center", gap: 7,
-                          background: currentPath === href ? "var(--blue-lt)" : "transparent",
-                          color:      currentPath === href ? "var(--blue)"    : "var(--mid)",
-                          border: "none", borderRadius: 8, padding: "8px 10px",
-                          cursor: "pointer", fontFamily: "var(--fb)",
-                          fontWeight: currentPath === href ? 700 : 500,
-                          fontSize: ".8rem", textAlign: "left", transition: "all var(--tr)", whiteSpace: "nowrap",
-                        }}>
-                          <span>{ic}</span>{t(lb)}
-                        </button>
-                      ))}
+        {/* Desktop nav-links, hidden on mobile */}
+        <div className="nav-links-wrapper">
+          {!user ? (
+            <ul className="nav-links">
+              <li><a href="#features">{t("nav_features")}</a></li>
+              <li><a href="#pricing">{t("nav_pricing")}</a></li>
+            </ul>
+          ) : (
+            <ul className="nav-links">
+              {primary.map(([ic, lb, href]) => (
+                <li key={href}>
+                  <a
+                    onClick={() => goTo(href)}
+                    className={currentPath === href ? "active" : ""}
+                    style={{ cursor: "pointer" }}
+                  >
+                    <span>{ic}</span>{t(lb)}
+                  </a>
+                </li>
+              ))}
+              {extra.length > 0 && (
+                <li style={{ position: "relative" }}>
+                  <a
+                    onClick={() => setOverflow(o => !o)}
+                    className={extraActive ? "active" : ""}
+                    style={{ display: "flex", alignItems: "center", gap: 4, cursor: "pointer" }}
+                  >
+                    {t("nav_more")}
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"
+                      style={{ transform: overflow ? "rotate(180deg)" : "none", transition: "transform var(--tr)", flexShrink: 0 }}>
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </a>
+                  {overflow && (
+                    <div style={{ position: "absolute", top: "calc(100% + 8px)", left: "50%", transform: "translateX(-50%)", background: "white", borderRadius: "var(--rl)", boxShadow: "var(--sh-lg)", border: "1px solid var(--border)", padding: 8, minWidth: 220, zIndex: 400, animation: "mIn .15s ease" }}>
+                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 2 }}>
+                        {extra.map(([ic, lb, href]) => (
+                          <button key={href} onClick={() => goTo(href)} style={{
+                            display: "flex", alignItems: "center", gap: 7,
+                            background: currentPath === href ? "var(--blue-lt)" : "transparent",
+                            color:      currentPath === href ? "var(--blue)"    : "var(--mid)",
+                            border: "none", borderRadius: 8, padding: "8px 10px",
+                            cursor: "pointer", fontFamily: "var(--fb)",
+                            fontWeight: currentPath === href ? 700 : 500,
+                            fontSize: ".8rem", textAlign: "left", transition: "all var(--tr)", whiteSpace: "nowrap",
+                          }}>
+                            <span>{ic}</span>{t(lb)}
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
-              </li>
-            )}
-          </ul>
+                  )}
+                </li>
+              )}
+            </ul>
+          )}
+        </div>
+        {/* Mobile menu overlay */}
+        {mobileMenu && (
+          <div className="nav-mobile-menu" role="menu" style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', background: 'rgba(245,248,254,0.98)', zIndex: 9999, display: 'flex', flexDirection: 'column', padding: '32px 16px' }}>
+            <button aria-label="Close menu" onClick={() => setMobileMenu(false)} style={{ alignSelf: 'flex-end', background: 'none', border: 'none', fontSize: '2rem', color: 'var(--mid)', marginBottom: 24 }}>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="6" y1="6" x2="18" y2="18" />
+                <line x1="6" y1="18" x2="18" y2="6" />
+              </svg>
+            </button>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+              {allLinks.map(([ic, lb, href]) => (
+                <li key={href} style={{ marginBottom: 18 }}>
+                  <button onClick={() => { goTo(href); setMobileMenu(false); }} style={{ width: '100%', background: 'none', border: 'none', display: 'flex', alignItems: 'center', gap: 12, fontSize: '1.1rem', color: currentPath === href ? 'var(--blue)' : 'var(--mid)', fontWeight: currentPath === href ? 700 : 500, padding: '12px 0', borderRadius: 8, textAlign: 'left', cursor: 'pointer', fontFamily: 'var(--fb)' }}>
+                    <span>{ic}</span>{t(lb)}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
 
-        {/* ── RIGHT ── */}
+        {/* ...existing code... */}
         <div className="nav-right" style={{ position: "relative" }} ref={ref}>
           {!user ? (
             <>
@@ -217,7 +256,7 @@ export default function Navbar({ path, meta, canGoBack, onBack, onLogout }: Navb
                           fontWeight: currentPath === href ? 700 : 500,
                         }}>
                         <span style={{ width: 20, textAlign: "center", flexShrink: 0 }}>{ic}</span>
-                        {lb}
+                          {t(lb)}
                         {currentPath === href && <span style={{ marginLeft: "auto", width: 6, height: 6, borderRadius: "50%", background: "var(--blue)", flexShrink: 0 }} />}
                       </button>
                     ))}

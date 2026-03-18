@@ -1,6 +1,14 @@
 // src/components/layout/BottomNav.tsx
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth, useLang } from "../../contexts/index.tsx";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faXTwitter,
+  faInstagram,
+  faYoutube,
+  faTiktok,
+  faFacebookF
+} from '@fortawesome/free-brands-svg-icons';
 
 const NAV = {
   customer: [
@@ -23,7 +31,7 @@ export default function BottomNav({ alertCount = 3 }: { alertCount?: number }) {
   const currentPath = location.pathname;
 
   return (
-    <nav className="bottom-nav" role="navigation" aria-label="Nawigacja mobilna">
+    <nav className="bottom-nav" role="navigation" aria-label="Mobile navigation">
       {items.map(item => (
         <button
           key={item.href}
@@ -38,6 +46,23 @@ export default function BottomNav({ alertCount = 3 }: { alertCount?: number }) {
           )}
         </button>
       ))}
+      <div className="bn-social-row">
+        <a href="https://x.com/MotoHelperAi" className="bn-soc-b" aria-label="Twitter (X)" target="_blank" rel="noreferrer">
+          <FontAwesomeIcon icon={faXTwitter} size="lg" />
+        </a>
+        <a href="https://instagram.com/motohelperai/" className="bn-soc-b" aria-label="Instagram" target="_blank" rel="noreferrer">
+          <FontAwesomeIcon icon={faInstagram} size="lg" />
+        </a>
+        <a href="https://www.youtube.com/@MotoHelperAI" className="bn-soc-b" aria-label="YouTube" target="_blank" rel="noreferrer">
+          <FontAwesomeIcon icon={faYoutube} size="lg" />
+        </a>
+        <a href="https://tiktok.com/@motohelperai" className="bn-soc-b" aria-label="TikTok" target="_blank" rel="noreferrer">
+          <FontAwesomeIcon icon={faTiktok} size="lg" />
+        </a>
+        <a href="https://facebook.com/motohelperai" className="bn-soc-b" aria-label="Facebook" target="_blank" rel="noreferrer">
+          <FontAwesomeIcon icon={faFacebookF} size="lg" />
+        </a>
+      </div>
     </nav>
   );
 }
