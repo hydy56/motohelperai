@@ -1,14 +1,13 @@
 // src/pages/AccessDeniedPage.tsx
-// Strona "Brak dostępu" — pokazywana gdy rola użytkownika nie pasuje do trasy
-// Zastępuje cichy redirect na /dashboard
+// Shown when the current user role is not allowed to access a route.
 
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../contexts/index.tsx';
+import { useAuth, useLang } from '../contexts/index.tsx';
 
-const ROLE_LABEL: Record<string, string> = {
-  customer: 'Kierowca (Customer)',
-  mechanic: 'Mechanik (Business)',
-  fleet:    'Flota (Fleet)',
+const ROLE_LABEL_KEY: Record<string, string> = {
+  customer: 'role_driver',
+  mechanic: 'role_mechanic',
+  fleet:    'role_fleet',
 };
 
 const ROLE_ICON: Record<string, string> = {
@@ -23,19 +22,14 @@ const ROLE_HOME: Record<string, string> = {
   fleet:    '/dashboard',
 };
 
-const UPGRADE_HINT: Record<string, { text: string; plan: string }> = {
-  mechanic: { text: 'Panel Warsztatu dostępny w planie Business.', plan: 'Business' },
-  fleet:    { text: 'Panel Floty dostępny w planie Fleet.',        plan: 'Fleet' },
-  customer: { text: 'Garaż i diagnostyka dostępne w planie Free.', plan: 'Free' },
-};
-
 export default function AccessDeniedPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { t } = useLang();
 
   const home  = user ? (ROLE_HOME[user.role] || '/dashboard') : '/login';
   const icon  = user ? (ROLE_ICON[user.role] || '👤') : '🔒';
-  const label = user ? ROLE_LABEL[user.role] : null;
+  const label = user ? t(ROLE_LABEL_KEY[user.role]) : null;
 
   return (
     <div style={{
@@ -43,7 +37,6 @@ export default function AccessDeniedPage() {
       justifyContent: 'center', minHeight: '60vh',
       padding: '24px 16px', textAlign: 'center', gap: 0,
     }}>
-      {/* Icon */}
       <div style={{
         width: 80, height: 80, borderRadius: '50%',
         background: 'var(--err-bg)',
@@ -54,19 +47,17 @@ export default function AccessDeniedPage() {
         🚫
       </div>
 
-      {/* Title */}
       <h1 style={{
         fontFamily: 'var(--fd)', fontWeight: 800, fontSize: '1.4rem',
         marginBottom: 10, color: 'var(--text)',
       }}>
-        Brak dostępu
+        {t('access_denied_title')}
       </h1>
 
       <p style={{ color: 'var(--muted)', fontSize: '.88rem', maxWidth: 340, lineHeight: 1.6, marginBottom: 20 }}>
-        Ta sekcja nie jest dostępna dla Twojego planu lub roli.
+        {t('access_denied_sub')}
       </p>
 
-      {/* Current role pill */}
       {user && (
         <div style={{
           background: 'var(--bg2)', border: '1px solid var(--border)',
@@ -76,11 +67,10 @@ export default function AccessDeniedPage() {
           marginBottom: 24,
         }}>
           <span>{icon}</span>
-          <span>Twoja rola: {label}</span>
+          <span>{t('access_denied_role')}: {label}</span>
         </div>
       )}
 
-      {/* Upgrade hint */}
       {user && (
         <div style={{
           background: 'var(--blue-lt)', borderRadius: 'var(--r)',
@@ -89,28 +79,27 @@ export default function AccessDeniedPage() {
           textAlign: 'left',
         }}>
           <div style={{ fontWeight: 700, fontSize: '.85rem', marginBottom: 4, display: 'flex', alignItems: 'center', gap: 7 }}>
-            💡 Jak uzyskać dostęp?
+            💡 {t('access_denied_hint_title')}
           </div>
           <div style={{ fontSize: '.8rem', color: 'var(--mid)', lineHeight: 1.5 }}>
-            Zmień plan konta, aby odblokować tę sekcję aplikacji.
+            {t('access_denied_hint')}
           </div>
           <button
             className="btn btn-p btn-sm"
             style={{ marginTop: 10 }}
             onClick={() => navigate('/plan')}
           >
-            Zmień plan →
+            {t('plan_change')} →
           </button>
         </div>
       )}
 
-      {/* Action buttons */}
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
         <button className="btn btn-p" onClick={() => navigate(home)}>
-          {icon} Przejdź do panelu
+          {icon} {t('access_denied_back')}
         </button>
         <button className="btn btn-g" onClick={() => navigate(-1)}>
-          ← Wróć
+          ← {t('nav_back')}
         </button>
       </div>
     </div>

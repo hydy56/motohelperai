@@ -101,6 +101,7 @@ const ICONS: Record<ToastType, string> = {
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
+  const { t } = useLang();
   const [toasts, setToasts] = useState<Toast[]>([]);
 
   const add = useCallback((msg: string, type: ToastType = 'info') => {
@@ -119,7 +120,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div key={toast.id} className={`toast ${toast.type}`}>
             <span className="t-icon">{ICONS[toast.type]}</span>
             <span className="t-msg">{toast.msg}</span>
-            <button className="t-x" onClick={() => remove(toast.id)} aria-label="Zamknij">×</button>
+            <button className="t-x" onClick={() => remove(toast.id)} aria-label={t("toast_close")}>×</button>
           </div>
         ))}
       </div>
@@ -133,9 +134,11 @@ import type { Lang } from '../../types/index';
 const LANGS: [Lang, string][] = [['pl', '🇵🇱'], ['en', '🇬🇧'], ['it', '🇮🇹']];
 
 export function LangSwitcher() {
-  const { lang, setLang } = useLang();
+  const { lang, setLang, t } = useLang();
   return (
-    <div className="lang-sw" role="group" aria-label="Wybór języka">
+    <div className="lang-sw" role="group" aria-label={t("lang_switcher")}
+      title={t("lang_switcher")}
+    >
       {LANGS.map(([code, flag]) => (
         <button
           key={code}

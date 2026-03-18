@@ -114,7 +114,7 @@ export default function GaragePage() {
               role="button"
               tabIndex={0}
               onKeyDown={e => e.key === 'Enter' && navigate(`/garage/${v.id}`)}
-              aria-label={`${v.make} ${v.model} ${v.year} — otwórz szczegóły`}
+              aria-label={`${v.make} ${v.model} ${v.year} — ${t("garage_open_details")}`}
               style={{ cursor: 'pointer', position: 'relative' }}
             >
               <div className="vc-hd">

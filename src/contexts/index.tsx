@@ -43,9 +43,9 @@ export function LangProvider({ children }: { children: ReactNode }) {
     try {
       const stored = localStorage.getItem('mh_lang');
       const nav    = navigator.language.slice(0, 2);
-      return (stored || nav || 'pl') as Lang;
+      return (stored || nav || 'en') as Lang;
     } catch {
-      return 'pl';
+      return 'en';
     }
   });
 
@@ -55,8 +55,8 @@ export function LangProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const t = useCallback((key: string): string => {
-    const dict = T[lang] ?? T.pl;
-    return dict[key] ?? T.pl[key] ?? key;
+    const dict = T[lang] ?? T.en;
+    return dict[key] ?? T.en[key] ?? key;
   }, [lang]);
 
   return (

@@ -60,7 +60,7 @@ export default function VinPage() {
       </div>
 
       <div className="card" style={{ maxWidth: 520, marginBottom: 16 }}>
-        <div className="card-hd"><span className="card-ttl">💡 Wypróbuj przykładowy raport</span></div>
+        <div className="card-hd"><span className="card-ttl">{t("vin_sample_title")}</span></div>
         <div className="card-bd" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {SAMPLE_VINS.map(({ vin, label }) => (
             <button
@@ -87,13 +87,13 @@ export default function VinPage() {
       </div>
 
       <div className="card" style={{ maxWidth: 520 }}>
-        <div className="card-hd"><span className="card-ttl">📍 Gdzie znaleźć VIN?</span></div>
+        <div className="card-hd"><span className="card-ttl">{t("vin_where_title")}</span></div>
         <div className="card-bd" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {[
-            { icon: '📄', text: 'Dowód rejestracyjny (pole E)' },
-            { icon: '🚗', text: 'Dolny narożnik przedniej szyby' },
-            { icon: '🚪', text: 'Słupek drzwi kierowcy' },
-            { icon: '🔧', text: 'Komora silnika — tabliczka znamionowa' },
+            { icon: '📄', text: t("vin_where_doc") },
+            { icon: '🚗', text: t("vin_where_windshield") },
+            { icon: '🚪', text: t("vin_where_door") },
+            { icon: '🔧', text: t("vin_where_engine") },
           ].map(({ icon, text }) => (
             <div key={text} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <span style={{ width: 32, height: 32, borderRadius: 8, flexShrink: 0, background: 'var(--blue-lt)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem' }}>{icon}</span>

@@ -3,53 +3,54 @@
 import { useNavigate } from "react-router-dom";
 import { useAuth, useToast, useLang } from "../contexts/index.tsx";
 
-const PLANS = [
-  {
-    id: "Free", role: "customer", icon: "👤", color: "#6882A3", bg: "#F5F8FE", border: "#D0DFF5",
-    name: "Free", subtitle: "Kierowca — podstawowy", price: "0 zl", per: "/mies.", badge: null,
-    feats: ["1 pojazd w garazu","3 VIN/mies.","Parking Finder","Historia serwisowa"],
-  },
-  {
-    id: "Premium", role: "customer", icon: "★", color: "#1A6FD4", bg: "#E8F1FB", border: "#1A6FD4",
-    name: "Premium", subtitle: "Kierowca — pelny", price: "29 zl", per: "/mies.", badge: "Popularne",
-    feats: ["Nielimitowane pojazdy","OBD diagnostyka","Wycena AI","Rezerwacja serwisu","Smart SMS"],
-  },
-  {
-    id: "Business", role: "mechanic", icon: "🔧", color: "#0F4FA0", bg: "#EEF4FF", border: "#0F4FA0",
-    name: "Business", subtitle: "Mechanik / Warsztat", price: "199 zl", per: "/mies.", badge: "Warsztat",
-    feats: ["Panel warsztatu CRM","Photo-Approval","Zarzadzanie zleceniami","GPS tracking klientow","Fakturowanie i raporty"],
-  },
-  {
-    id: "Fleet", role: "fleet", icon: "🚛", color: "#0A2D6B", bg: "#E8EEF8", border: "#0A2D6B",
-    name: "Fleet", subtitle: "Flota ciezarowek TIR", price: "599 zl", per: "/mies.", badge: "Flota TIR",
-    feats: ["Do 500 pojazdow","GPS real-time","Tachograf + czas jazdy","Planowanie tras AI","Koszty paliwa","Alerty ADR / wagi / winiety","Raporty floty"],
-  },
-];
-
-export default function PlanSwitcher({ onClose }) {
+export default function PlanSwitcher() {
   const navigate = useNavigate();
   const { user, switchPlan } = useAuth();
   const toast = useToast();
   const { t } = useLang();
 
+  const PLANS = [
+    {
+      id: "Free", role: "customer", icon: "👤", color: "#6882A3", bg: "#F5F8FE", border: "#D0DFF5",
+      name: t("p1n"), subtitle: t("plan_sw_sub_free"), price: t("p1p"), per: t("p1per"), badge: null,
+      feats: [t("p1f1"), t("p1f2"), t("p1f3")],
+    },
+    {
+      id: "Premium", role: "customer", icon: "★", color: "#1A6FD4", bg: "#E8F1FB", border: "#1A6FD4",
+      name: t("p2n"), subtitle: t("plan_sw_sub_premium"), price: t("p2p"), per: t("p2per"), badge: t("price_popular"),
+      feats: [t("p2f1"), t("p2f2"), t("p2f3"), t("p2f4")],
+    },
+    {
+      id: "Business", role: "mechanic", icon: "🔧", color: "#0F4FA0", bg: "#EEF4FF", border: "#0F4FA0",
+      name: t("p3n"), subtitle: t("plan_sw_sub_business"), price: t("p3p"), per: t("p3per"), badge: t("plan_sw_badge_business"),
+      feats: [t("plan_sw_feat_1"), t("plan_sw_feat_2"), t("plan_sw_feat_3"), t("plan_sw_feat_4")],
+    },
+    {
+      id: "Fleet", role: "fleet", icon: "🚛", color: "#0A2D6B", bg: "#E8EEF8", border: "#0A2D6B",
+      name: t("plan_sw_name_fleet"), subtitle: t("plan_sw_sub_fleet"), price: t("plan_sw_price_fleet"), per: t("plan_sw_per_fleet"), badge: t("plan_sw_badge_fleet"),
+      feats: [t("plan_sw_fleet_feat_1"), t("plan_sw_fleet_feat_2"), t("plan_sw_fleet_feat_3"), t("plan_sw_fleet_feat_4"), t("plan_sw_fleet_feat_5"), t("plan_sw_fleet_feat_6"), t("plan_sw_fleet_feat_7")],
+    },
+  ];
+
+  const close = () => navigate('/dashboard');
+
   const handle = (plan) => {
     switchPlan(plan.id);
-    toast("Przelaczono na pakiet " + plan.name + "!", "success");
-    onClose();
-    navigate("/dashboard");
+    toast(`${t("plan_sw_switched")} ${plan.name}`, "success");
+    close();
   };
 
   return (
-    <div className="overlay" onClick={e => e.target === e.currentTarget && onClose()}>
+    <div className="overlay" onClick={e => e.target === e.currentTarget && close()}>
       <div className="modal" style={{ maxWidth: 700, borderRadius: 20 }} role="dialog" aria-modal="true">
         <div className="modal-hd" style={{ background: "linear-gradient(135deg,#0A2D6B,#1A6FD4)", borderRadius: "20px 20px 0 0" }}>
           <div>
-            <div style={{ fontWeight: 800, fontSize: "1.1rem", color: "white", fontFamily: "var(--fd)" }}>Zmien pakiet</div>
+            <div style={{ fontWeight: 800, fontSize: "1.1rem", color: "white", fontFamily: "var(--fd)" }}>Change plan</div>
             <div style={{ fontSize: ".78rem", color: "rgba(255,255,255,.65)", marginTop: 2 }}>
-              Aktualny: <strong style={{ color: "white" }}>{(user && user.plan)}</strong>
+              Current: <strong style={{ color: "white" }}>{(user && user.plan)}</strong>
             </div>
           </div>
-          <button className="modal-x" onClick={onClose} style={{ color: "rgba(255,255,255,.7)", fontSize: "1.4rem" }}>×</button>
+          <button className="modal-x" onClick={close} style={{ color: "rgba(255,255,255,.7)", fontSize: "1.4rem" }}>×</button>
         </div>
 
         <div className="modal-bd" style={{ padding: 16, display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(280px,1fr))", gap: 12 }}>
@@ -64,7 +65,7 @@ export default function PlanSwitcher({ onClose }) {
                 onMouseLeave={e => { e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "none"; }}
               >
                 {plan.badge && <div style={{ position: "absolute", top: -10, right: 14, background: plan.color, color: "white", fontSize: ".62rem", fontWeight: 700, padding: "2px 10px", borderRadius: 100, letterSpacing: ".06em" }}>{plan.badge}</div>}
-                {active && <div style={{ position: "absolute", top: -10, left: 14, background: "#16A34A", color: "white", fontSize: ".62rem", fontWeight: 700, padding: "2px 10px", borderRadius: 100 }}>✓ Aktywny</div>}
+                {active && <div style={{ position: "absolute", top: -10, left: 14, background: "#16A34A", color: "white", fontSize: ".62rem", fontWeight: 700, padding: "2px 10px", borderRadius: 100 }}>✓ {t("plan_sw_active")}</div>}
 
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
                   <div style={{ width: 40, height: 40, borderRadius: 10, background: plan.bg, border: "1.5px solid " + plan.border, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.2rem", flexShrink: 0 }}>
@@ -90,7 +91,7 @@ export default function PlanSwitcher({ onClose }) {
 
                 {!active && (
                   <div style={{ background: plan.color, color: "white", borderRadius: 8, padding: "8px 0", textAlign: "center", fontSize: ".82rem", fontWeight: 700 }}>
-                    Wybierz {plan.name} →
+                    {t("plan_sw_switch")} {plan.name} →
                   </div>
                 )}
               </div>
@@ -99,7 +100,7 @@ export default function PlanSwitcher({ onClose }) {
         </div>
 
         <div style={{ padding: "12px 20px", borderTop: "1px solid var(--border)", background: "var(--bg)", fontSize: ".75rem", color: "var(--muted)", textAlign: "center" }}>
-          Zmiana pakietu jest natychmiastowa. Rozliczenie proporcjonalne do konca okresu rozliczeniowego.
+          {t("plan_sw_note")}
         </div>
       </div>
     </div>

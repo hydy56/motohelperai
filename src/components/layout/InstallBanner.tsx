@@ -8,13 +8,13 @@ export default function InstallBanner() {
 
   if (showIOS) {
     return (
-      <div className="install-bar ios" role="complementary" aria-label="Instalacja aplikacji">
+      <div className="install-bar ios" role="complementary" aria-label={t("install_aria") || "Install app"}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, width: "100%" }}>
           <span className="ib-icon">📲</span>
           <div className="ib-text">
             <div className="ib-title">{t("install_ios_title")}</div>
           </div>
-          <button className="ib-later" onClick={dismiss} aria-label="Zamknij">×</button>
+          <button className="ib-later" onClick={dismiss} aria-label={t("toast_close")}>{/* reuse close label */}×</button>
         </div>
         <div className="ios-steps">
           {[t("install_ios_1"), t("install_ios_2"), t("install_ios_3")].map((step, i) => (
@@ -31,7 +31,7 @@ export default function InstallBanner() {
   if (!showAndroid) return null;
 
   return (
-    <div className="install-bar" role="complementary" aria-label="Instalacja aplikacji">
+    <div className="install-bar" role="complementary" aria-label={t("install_aria") || "Install app"}>
       <span className="ib-icon">📱</span>
       <div className="ib-text">
         <div className="ib-title">{t("install_title")}</div>

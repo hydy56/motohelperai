@@ -1,19 +1,20 @@
 // src/components/layout/BottomNav.tsx
 import { useNavigate, useLocation } from "react-router-dom";
-import { useAuth } from "../../contexts/index.tsx";
+import { useAuth, useLang } from "../../contexts/index.tsx";
 
 const NAV = {
   customer: [
-    { href: "/dashboard", icon: "🏠", label: "Start" },
-    { href: "/garage",    icon: "🚗", label: "Garaż", badge: true },
-    { href: "/vin",       icon: "🔍", label: "VIN" },
-    { href: "/history",   icon: "📋", label: "Historia" },
-    { href: "/profile",   icon: "👤", label: "Profil" },
+    { href: "/dashboard", icon: "🏠", label: "nav_home" },
+    { href: "/garage",    icon: "🚗", label: "nav_garage", badge: true },
+    { href: "/vin",       icon: "🔍", label: "nav_vin" },
+    { href: "/history",   icon: "📋", label: "hist_title" },
+    { href: "/profile",   icon: "👤", label: "nav_profile" },
   ],
 };
 
 export default function BottomNav({ alertCount = 3 }: { alertCount?: number }) {
   const { user }   = useAuth();
+  const { t }      = useLang();
   const navigate   = useNavigate();
   const location   = useLocation();
 
@@ -31,7 +32,7 @@ export default function BottomNav({ alertCount = 3 }: { alertCount?: number }) {
           aria-current={currentPath === item.href ? "page" : undefined}
         >
           <span className="bn-icon" aria-hidden="true">{item.icon}</span>
-          <span className="bn-label">{item.label}</span>
+          <span className="bn-label">{t(item.label)}</span>
           {item.badge && currentPath !== item.href && alertCount > 0 && (
             <span className="bn-dot" />
           )}

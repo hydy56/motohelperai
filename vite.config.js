@@ -11,14 +11,14 @@ export default defineConfig({
       manifest: {
         name: 'MotoHelperAI',
         short_name: 'MotoHelperAI',
-        description: 'Twój inteligentny asystent kierowcy — historia VIN, garaż, serwis, wycena AI',
+        description: 'Your smart driver assistant — VIN history, garage, service booking and AI valuation',
         theme_color: '#1A6FD4',
         background_color: '#F5F8FE',
         display: 'standalone',
         orientation: 'portrait-primary',
         start_url: '/',
         scope: '/',
-        lang: 'pl',
+        lang: 'en',
         categories: ['automotive', 'utilities', 'lifestyle'],
         icons: [
           { src: 'icons/icon-72.png',   sizes: '72x72',   type: 'image/png', purpose: 'any maskable' },
@@ -31,8 +31,8 @@ export default defineConfig({
           { src: 'icons/icon-512.png',  sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
         ],
         shortcuts: [
-          { name: 'Sprawdź VIN', short_name: 'VIN Check', description: 'Szybkie sprawdzenie historii pojazdu', url: '/?action=vin', icons: [{ src: 'icons/icon-96.png', sizes: '96x96' }] },
-          { name: 'Mój garaż',   short_name: 'Garaż',     description: 'Zarządzaj swoimi pojazdami',          url: '/?action=garage', icons: [{ src: 'icons/icon-96.png', sizes: '96x96' }] },
+          { name: 'VIN Check', short_name: 'VIN Check', description: 'Quickly check vehicle history', url: '/?action=vin', icons: [{ src: 'icons/icon-96.png', sizes: '96x96' }] },
+          { name: 'My Garage', short_name: 'Garage',     description: 'Manage your vehicles',         url: '/?action=garage', icons: [{ src: 'icons/icon-96.png', sizes: '96x96' }] },
         ],
         screenshots: [
           { src: 'icons/screenshot-mobile.png', sizes: '390x844', type: 'image/png', form_factor: 'narrow',  label: 'MotoHelperAI Mobile' },

@@ -19,6 +19,7 @@ const VinDetailPage = lazy(() => import("../pages/VinDetailPage.tsx"));
 const ProfilePage = lazy(() => import("../pages/ProfilePage.tsx"));
 const PlanSwitcher = lazy(() => import("../pages/PlanSwitcher.tsx"));
 const ServiceHistoryPage = lazy(() => import("../pages/ServiceHistoryPage.tsx"));
+const NotificationsPage = lazy(() => import("../pages/NotificationsPage.tsx"));
 
 import type { ComponentType } from "react";
 import type { UserRole } from "../types/index";
@@ -46,4 +47,5 @@ export const ROUTES: RouteConfig[] = [
   { path: "/garage", element: GaragePage, auth: true, roles: null },
   { path: "/garage/:id", element: VehicleDetailPage, auth: true, roles: null },
   { path: "/history", element: ServiceHistoryPage, auth: true, roles: null },
+  { path: "/notifications", element: NotificationsPage, auth: true, roles: null },
 ];

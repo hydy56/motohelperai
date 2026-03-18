@@ -4,14 +4,15 @@ import type { PageMeta, UserRole } from '../types/index';
 export const PAGE_META: Record<string, PageMeta> = {
   landing:       { title: 'MotoHelperAI',     icon: '🏠', group: null },
   dashboard:     { title: 'Dashboard',         icon: '🏠', group: null },
-  garage:        { title: 'Mój Garaż',         icon: '🚗', group: 'Pojazdy' },
-  vehicle:       { title: 'Szczegóły pojazdu', icon: '🚗', group: 'Pojazdy' },
-  vin:           { title: 'Sprawdź VIN',       icon: '🔍', group: 'Pojazdy' },
-  'vin-detail':  { title: 'Raport VIN',        icon: '🔍', group: 'Pojazdy' },
-  history:       { title: 'Historia serwisów', icon: '📋', group: 'Serwis' },
-  plan:          { title: 'Zmień pakiet',      icon: '🔄', group: null },
-  profile:       { title: 'Mój profil',        icon: '👤', group: null },
-  'access-denied': { title: 'Brak dostępu',    icon: '🚫', group: null },
+  garage:        { title: 'Garage',            icon: '🚗', group: 'Vehicles' },
+  vehicle:       { title: 'Vehicle details',   icon: '🚗', group: 'Vehicles' },
+  vin:           { title: 'VIN Check',         icon: '🔍', group: 'Vehicles' },
+  'vin-detail':  { title: 'VIN Report',        icon: '🔍', group: 'Vehicles' },
+  notifications: { title: 'Notifications',     icon: '🔔', group: 'Notifications' },
+  history:       { title: 'Service history',    icon: '📋', group: 'Service' },
+  plan:          { title: 'Plan',              icon: '🔄', group: null },
+  profile:       { title: 'Profile',           icon: '👤', group: null },
+  'access-denied': { title: 'Access denied',    icon: '🚫', group: null },
 };
 
 export const PUBLIC_ROUTES = new Set(["landing", "login", "register", "vin", "access-denied"]);

@@ -15,6 +15,7 @@ import { ToastProvider } from "./components/ui/index.tsx";
 import Navbar        from "./components/layout/Navbar.tsx";
 import BottomNav     from "./components/layout/BottomNav.tsx";
 import InstallBanner from "./components/layout/InstallBanner.tsx";
+import Footer from "./components/layout/Footer.tsx";
 
 import { ROUTES }                    from "./config/router.tsx";
 import { PAGE_META, ROOT_VIEWS, ROLE_HOME } from "./config/pages.ts";
@@ -34,7 +35,7 @@ function PageLoader() {
         borderTopColor: "var(--blue)",
         animation: "spin 0.7s linear infinite",
       }} />
-      <span style={{ color: "var(--muted)", fontSize: ".85rem" }}>Ładowanie...</span>
+      <span style={{ color: "var(--muted)", fontSize: ".85rem" }}>Loading...</span>
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>
   );
@@ -139,6 +140,8 @@ function AppLayout() {
           </Routes>
         </Suspense>
       </main>
+
+      <Footer />
     </>
   );
 }
@@ -146,6 +149,7 @@ function AppLayout() {
 // ─── 404 PAGE ───────────────────────────────────────────────────────────────
 function NotFound() {
   const navigate = useNavigate();
+  const { t } = useLang();
   return (
     <div style={{
       display: "flex", flexDirection: "column", alignItems: "center",
@@ -153,13 +157,13 @@ function NotFound() {
     }}>
       <div style={{ fontSize: "4rem" }}>🔍</div>
       <h1 style={{ fontFamily: "var(--fd)", fontWeight: 800, fontSize: "1.5rem" }}>
-        Strona nie istnieje
+        {t("notfound_title")}
       </h1>
       <p style={{ color: "var(--muted)", fontSize: ".9rem" }}>
-        Nie znaleźliśmy tej strony. Sprawdź adres URL.
+        {t("notfound_desc")}
       </p>
       <button className="btn btn-p" onClick={() => navigate("/")}>
-        ← Wróć do strony głównej
+        ← {t("notfound_back")}
       </button>
     </div>
   );

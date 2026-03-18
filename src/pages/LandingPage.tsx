@@ -28,9 +28,9 @@ export default function LandingPage() {
   ];
 
   const plans = [
-    { featured: false, type: "Driver",   n: t("p1n"), price: t("p1p"), per: t("p1per"), feats: [t("p1f1"), t("p1f2"), t("p1f3")],               btn: t("p1btn") },
-    { featured: true,  type: "Driver",   n: t("p2n"), price: t("p2p"), per: t("p2per"), feats: [t("p2f1"), t("p2f2"), t("p2f3"), t("p2f4")],     btn: t("p2btn") },
-    { featured: false, type: "Business", n: t("p3n"), price: t("p3p"), per: t("p3per"), feats: [t("p3f1"), t("p3f2"), t("p3f3"), t("p3f4")],     btn: t("p3btn") },
+    { featured: false, type: t("plan_type_driver"),   n: t("p1n"), price: t("p1p"), per: t("p1per"), feats: [t("p1f1"), t("p1f2"), t("p1f3")],               btn: t("p1btn") },
+    { featured: true,  type: t("plan_type_driver"),   n: t("p2n"), price: t("p2p"), per: t("p2per"), feats: [t("p2f1"), t("p2f2"), t("p2f3"), t("p2f4")],     btn: t("p2btn") },
+    { featured: false, type: t("plan_type_business"), n: t("p3n"), price: t("p3p"), per: t("p3per"), feats: [t("p3f1"), t("p3f2"), t("p3f3"), t("p3f4")],     btn: t("p3btn") },
   ];
 
   const tickerItems = features.map(f => f.n);
@@ -102,6 +102,28 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* ── HOW IT WORKS ── */}
+      <section className="how-sec">
+        <div className="how-inner">
+          <div className="sect-lbl">{t("how_title")}</div>
+          <h2 className="sect-ttl" style={{ marginTop: 8 }}>{t("how_sub")}</h2>
+          <div className="how-grid">
+            {[
+              { num: 1, icon: "🔍", title: t("how_step1_title"), desc: t("how_step1_desc") },
+              { num: 2, icon: "🧰", title: t("how_step2_title"), desc: t("how_step2_desc") },
+              { num: 3, icon: "💸", title: t("how_step3_title"), desc: t("how_step3_desc") },
+            ].map(step => (
+              <div key={step.num} className="how-step">
+                <div className="how-num">{step.num}</div>
+                <div className="how-ic" aria-hidden="true">{step.icon}</div>
+                <div className="how-title">{step.title}</div>
+                <div className="how-desc">{step.desc}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── PRICING ── */}
       <section className="price-sec" id="pricing">
         <div className="price-inner" style={{ textAlign: "center" }}>
@@ -144,37 +166,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ── FOOTER ── */}
-      <footer role="contentinfo">
-        <div className="ft-inner">
-          <div className="ft-top">
-            <div>
-              <div className="ft-logo">
-                MOTO<span>HELPER</span>
-                <sub style={{ fontSize: ".45em", verticalAlign: "super", fontFamily: "var(--fb)", fontWeight: 700, color: "var(--blue)" }}>AI</sub>
-              </div>
-              <p className="ft-tag">{t("hero_sub")}</p>
-            </div>
-            {[
-              ["Product", ["VIN Check", "Garage", "Parking", "AI Sale"]],
-              ["Company", ["About", "Blog", "Careers", "Contact"]],
-            ].map(([heading, links]) => (
-              <div key={heading} className="ft-col">
-                <h4>{heading}</h4>
-                <ul>{links.map(l => <li key={l}><a href="#">{l}</a></li>)}</ul>
-              </div>
-            ))}
-          </div>
-          <div className="ft-bot">
-            <p className="ft-copy">{t("copyright")}</p>
-            <div className="soc-row">
-              {[["LI", "LinkedIn"], ["TW", "Twitter"], ["IG", "Instagram"]].map(([code, name]) => (
-                <a key={code} href="#" className="soc-b" aria-label={name}>{code}</a>
-              ))}
-            </div>
-          </div>
-        </div>
-      </footer>
     </>
   );
 }

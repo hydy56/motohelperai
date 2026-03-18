@@ -7,11 +7,11 @@ import { LangSwitcher } from "../ui/index.tsx";
 
 const ROLE_NAV = {
   customer: [
-    ["🏠", "Dashboard", "/dashboard"],
-    ["🚗", "Garaż",     "/garage"],
-    ["🔍", "VIN",       "/vin"],
-    ["📋", "Historia",  "/history"],
-    ["👤", "Profil",    "/profile"],
+    ["🏠", "nav_home", "/dashboard"],
+    ["🚗", "nav_garage", "/garage"],
+    ["🔍", "nav_vin", "/vin"],
+    ["📋", "hist_title", "/history"],
+    ["👤", "nav_profile", "/profile"],
   ],
 };
 
@@ -68,7 +68,7 @@ export default function Navbar({ path, meta, canGoBack, onBack, onLogout }: Navb
         {/* ── LEFT ── */}
         <div style={{ display: "flex", alignItems: "center", flexShrink: 0, minWidth: 0 }}>
           {user && canGoBack && (
-            <button className="nav-back" onClick={onBack} aria-label="Wróć" style={{ marginRight: 8 }}>
+            <button className="nav-back" onClick={onBack} aria-label={t("nav_back")} style={{ marginRight: 8 }}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="15 18 9 12 15 6" />
               </svg>
@@ -98,8 +98,8 @@ export default function Navbar({ path, meta, canGoBack, onBack, onLogout }: Navb
         {/* ── CENTER ── */}
         {!user ? (
           <ul className="nav-links">
-            <li><a href="#features">Features</a></li>
-            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#features">{t("nav_features")}</a></li>
+            <li><a href="#pricing">{t("nav_pricing")}</a></li>
           </ul>
         ) : (
           <ul className="nav-links">
@@ -110,7 +110,7 @@ export default function Navbar({ path, meta, canGoBack, onBack, onLogout }: Navb
                   className={currentPath === href ? "active" : ""}
                   style={{ cursor: "pointer" }}
                 >
-                  <span>{ic}</span>{lb}
+                  <span>{ic}</span>{t(lb)}
                 </a>
               </li>
             ))}
@@ -122,7 +122,7 @@ export default function Navbar({ path, meta, canGoBack, onBack, onLogout }: Navb
                   className={extraActive ? "active" : ""}
                   style={{ display: "flex", alignItems: "center", gap: 4, cursor: "pointer" }}
                 >
-                  Więcej
+                  {t("nav_more")}
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"
                     style={{ transform: overflow ? "rotate(180deg)" : "none", transition: "transform var(--tr)", flexShrink: 0 }}>
                     <polyline points="6 9 12 15 18 9" />
@@ -141,7 +141,7 @@ export default function Navbar({ path, meta, canGoBack, onBack, onLogout }: Navb
                           fontWeight: currentPath === href ? 700 : 500,
                           fontSize: ".8rem", textAlign: "left", transition: "all var(--tr)", whiteSpace: "nowrap",
                         }}>
-                          <span>{ic}</span>{lb}
+                          <span>{ic}</span>{t(lb)}
                         </button>
                       ))}
                     </div>
@@ -167,7 +167,7 @@ export default function Navbar({ path, meta, canGoBack, onBack, onLogout }: Navb
               {/* Bell */}
               <button
                 onClick={() => goTo("/notifications")}
-                aria-label="Powiadomienia"
+                aria-label={t("notif_title")}
                 style={{ background: "none", border: "none", cursor: "pointer", position: "relative", padding: "7px", borderRadius: 9, color: "var(--mid)", transition: "all var(--tr)", display: "flex", alignItems: "center" }}
                 onMouseEnter={e => e.currentTarget.style.background = "var(--blue-lt)"}
                 onMouseLeave={e => e.currentTarget.style.background = "none"}
@@ -226,7 +226,7 @@ export default function Navbar({ path, meta, canGoBack, onBack, onLogout }: Navb
                   <div className="u-div" />
                   <div style={{ padding: "4px 8px" }}>
                     <button className="u-item" role="menuitem" onClick={() => goTo("/plan")} style={{ borderRadius: 8 }}>
-                      <span style={{ width: 20, textAlign: "center" }}>🔄</span>Zmień pakiet
+                      <span style={{ width: 20, textAlign: "center" }}>🔄</span>{t("plan_change")}
                     </button>
                     <button className="u-item" role="menuitem" onClick={() => goTo("/profile")} style={{ borderRadius: 8 }}>
                       <span style={{ width: 20, textAlign: "center" }}>⚙️</span>{t("prof_title")}

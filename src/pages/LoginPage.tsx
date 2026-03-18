@@ -8,9 +8,9 @@ import { PLANS } from "../data/mock.ts";
 
 // Demo accounts for quick role switching
 const DEMO = [
-  { icon:"🚗", label:"Kierowca (Premium)", plan:"Premium", role:"customer" },
-  { icon:"🔧", label:"Mechanik (Business)", plan:"Business", role:"mechanic" },
-  { icon:"🚛", label:"Dyspozytor (Fleet)",  plan:"Fleet",    role:"fleet" },
+  { icon:"🚗", labelKey: "demo_driver", plan:"Premium", role:"customer" },
+  { icon:"🔧", labelKey: "demo_mechanic", plan:"Business", role:"mechanic" },
+  { icon:"🚛", labelKey: "demo_fleet",  plan:"Fleet",    role:"fleet" },
 ];
 
 export default function LoginPage() {
@@ -42,7 +42,7 @@ export default function LoginPage() {
     await new Promise(r => setTimeout(r, 600));
     setLoading(false);
     login({ name: "Kamil Nowak", email: "demo@motohelper.pl", plan: demo.plan, role: demo.role });
-    toast(`Zalogowano jako ${demo.label}`, "success");
+    toast(`${t("demo_logged_in")} ${t(demo.labelKey)}`, "success");
     navigate("/dashboard");
   };
 
@@ -64,7 +64,7 @@ export default function LoginPage() {
           {/* DEMO QUICK LOGIN */}
           <div style={{ marginBottom:16 }}>
             <div style={{ fontSize:".72rem", fontWeight:700, color:"var(--muted)", textTransform:"uppercase", letterSpacing:".08em", marginBottom:8 }}>
-              🎮 Tryb demo — zaloguj jako:
+              🎮 {t("demo_title")}
             </div>
             <div style={{ display:"flex", flexDirection:"column", gap:6 }}>
               {DEMO.map(d => (
@@ -84,7 +84,7 @@ export default function LoginPage() {
                 >
                   <span style={{ fontSize:"1.1rem" }}>{d.icon}</span>
                   <span>{d.label}</span>
-                  <span style={{ marginLeft:"auto", color:"var(--blue)", fontSize:".72rem" }}>Wejdź →</span>
+                  <span style={{ marginLeft:"auto", color:"var(--blue)", fontSize:".72rem" }}>{t("demo_enter")}</span>
                 </button>
               ))}
             </div>
